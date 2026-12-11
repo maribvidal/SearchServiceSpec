@@ -16,6 +16,7 @@ export class UsersController {
   // No sé si este endpoint sea RESTful, consultarle a los profesores luego.
   @Get('/emails/:email')
   @ApiOperation({ summary: 'Revisar si un correo está registrado.' })
+  @UseGuards(Auth0Guard)
   isEmailBeingUsed(@Param('email') email: string, @Req() req: any) {
     return this.usersService.isEmailBeingUsed(email, req.user.sub);
   }

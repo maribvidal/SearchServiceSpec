@@ -17,6 +17,7 @@ let User = class User extends mongoose_2.Document {
     name;
     email;
     apiKey;
+    auth0Id;
 };
 exports.User = User;
 __decorate([
@@ -31,6 +32,10 @@ __decorate([
     (0, mongoose_1.Prop)({ unique: true, default: () => (0, crypto_1.randomUUID)() }),
     __metadata("design:type", String)
 ], User.prototype, "apiKey", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({ unique: true, sparse: true }),
+    __metadata("design:type", String)
+], User.prototype, "auth0Id", void 0);
 exports.User = User = __decorate([
     (0, mongoose_1.Schema)({ timestamps: true })
 ], User);

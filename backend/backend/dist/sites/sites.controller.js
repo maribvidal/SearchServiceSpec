@@ -19,6 +19,7 @@ const sites_service_1 = require("./sites.service");
 const create_site_dto_1 = require("./dto/create-site.dto");
 const update_site_dto_1 = require("./dto/update-site.dto");
 const swagger_1 = require("@nestjs/swagger");
+const auth0_guard_1 = require("../auth/auth0.guard");
 let SitesController = class SitesController {
     sitesService;
     constructor(sitesService) {
@@ -33,17 +34,18 @@ let SitesController = class SitesController {
     findOne(id) {
         return this.sitesService.findOne(id);
     }
-    update(id, updateSiteDto) {
-        return this.sitesService.update(id, updateSiteDto);
+    update(id, updateSiteDto, req) {
+        return this.sitesService.update(id, updateSiteDto, req.user.sub);
     }
-    remove(id) {
-        return this.sitesService.remove(id);
+    remove(id, req) {
+        return this.sitesService.remove(id, req.user.sub);
     }
 };
 exports.SitesController = SitesController;
 __decorate([
     (0, common_1.Post)(),
     (0, swagger_1.ApiOperation)({ summary: 'Crear un nuevo sitio.' }),
+    (0, common_1.UseGuards)(auth0_guard_1.Auth0Guard),
     openapi.ApiResponse({ status: 201, type: Object }),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
@@ -70,20 +72,24 @@ __decorate([
 __decorate([
     (0, common_1.Patch)(':id'),
     (0, swagger_1.ApiOperation)({ summary: 'Modificar la información de un sitio específico por medio de su id. (No se pueden modificar los siguientes campos: name, url, userId)' }),
+    (0, common_1.UseGuards)(auth0_guard_1.Auth0Guard),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Body)()),
+    __param(2, (0, common_1.Req)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, update_site_dto_1.UpdateSiteDto]),
+    __metadata("design:paramtypes", [String, update_site_dto_1.UpdateSiteDto, Object]),
     __metadata("design:returntype", void 0)
 ], SitesController.prototype, "update", null);
 __decorate([
     (0, common_1.Delete)(':id'),
     (0, swagger_1.ApiOperation)({ summary: 'Eliminar un sitio específico por medio de su id.' }),
+    (0, common_1.UseGuards)(auth0_guard_1.Auth0Guard),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Req)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [String, Object]),
     __metadata("design:returntype", void 0)
 ], SitesController.prototype, "remove", null);
 exports.SitesController = SitesController = __decorate([

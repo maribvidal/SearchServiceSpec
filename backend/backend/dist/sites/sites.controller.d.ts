@@ -25,14 +25,14 @@ export declare class SitesController {
     } & {
         id: string;
     }) | null>;
-    update(id: string, updateSiteDto: UpdateSiteDto): Promise<(import("mongoose").Document<unknown, {}, import("./schemas/site.schema").Site, {}, import("mongoose").DefaultSchemaOptions> & import("./schemas/site.schema").Site & Required<{
+    update(id: string, updateSiteDto: UpdateSiteDto, req: any): Promise<(import("mongoose").Document<unknown, {}, import("./schemas/site.schema").Site, {}, import("mongoose").DefaultSchemaOptions> & import("./schemas/site.schema").Site & Required<{
         _id: import("mongoose").Types.ObjectId;
     }> & {
         __v: number;
     } & {
         id: string;
     }) | null>;
-    remove(id: string): Promise<(import("mongoose").Document<unknown, {}, import("./schemas/site.schema").Site, {}, import("mongoose").DefaultSchemaOptions> & import("./schemas/site.schema").Site & Required<{
+    remove(id: string, req: any): Promise<(import("mongoose").Document<unknown, {}, import("./schemas/site.schema").Site, {}, import("mongoose").DefaultSchemaOptions> & import("./schemas/site.schema").Site & Required<{
         _id: import("mongoose").Types.ObjectId;
     }> & {
         __v: number;

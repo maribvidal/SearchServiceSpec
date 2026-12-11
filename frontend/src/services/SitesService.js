@@ -6,8 +6,8 @@ export const createSite = async (siteData, userId) => {
         const response = await testAPI.post('/sites/', {
             name: siteData.name,
             url: siteData.url,
-            depthLevel: siteData.depthlevel,
-            captureFrequency: siteData.captfreq,
+            depthLevel: parseInt(siteData.depthlevel, 10),
+            captureFrequency: parseInt(siteData.captfreq, 10),
             documentExtractor: siteData.docextr,
             pageResolver: siteData.pageres,
             userId: userId

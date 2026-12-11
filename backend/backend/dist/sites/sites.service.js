@@ -15,12 +15,29 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.SitesService = void 0;
 const common_1 = require("@nestjs/common");
 const mongoose_1 = require("@nestjs/mongoose");
-const site_schema_1 = require("./schemas/site.schema");
 const mongoose_2 = require("mongoose");
+const site_schema_1 = require("./schemas/site.schema");
+const user_schema_1 = require("../users/schemas/user.schema");
 let SitesService = class SitesService {
     siteModel;
-    constructor(siteModel) {
+    userModel;
+    constructor(siteModel, userModel) {
         this.siteModel = siteModel;
+        this.userModel = userModel;
+    }
+    async verifyOwnership(siteId, auth0Id) {
+        const user = await this.userModel.findOne({ auth0Id }).exec();
+        if (!user) {
+            throw new common_1.ForbiddenException('Usuario no registrado en la base de datos.');
+        }
+        const site = await this.siteModel.findById(siteId).exec();
+        if (!site) {
+            throw new common_1.NotFoundException(`No se encontró el sitio con id ${siteId}`);
+        }
+        if (site.userId.toString() !== user._id.toString()) {
+            throw new common_1.ForbiddenException('No tenés permiso para acceder o modificar este sitio.');
+        }
+        return site;
     }
     create(createSiteDto) {
         const createdSite = new this.siteModel(createSiteDto);
@@ -35,10 +52,14 @@ let SitesService = class SitesService {
     findByUserId(userId) {
         return this.siteModel.find({ 'userId': userId }).exec();
     }
-    update(id, updateSiteDto) {
-        return this.siteModel.findByIdAndUpdate(id, updateSiteDto, { returnDocument: 'after' }).exec();
+    async update(id, updateSiteDto, auth0Id) {
+        await this.verifyOwnership(id, auth0Id);
+        return this.siteModel
+            .findByIdAndUpdate(id, updateSiteDto, { returnDocument: 'after' })
+            .exec();
     }
-    remove(id) {
+    async remove(id, auth0Id) {
+        await this.verifyOwnership(id, auth0Id);
         return this.siteModel.findByIdAndDelete(id).exec();
     }
 };
@@ -46,6 +67,8 @@ exports.SitesService = SitesService;
 exports.SitesService = SitesService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, mongoose_1.InjectModel)(site_schema_1.Site.name)),
-    __metadata("design:paramtypes", [mongoose_2.Model])
+    __param(1, (0, mongoose_1.InjectModel)(user_schema_1.User.name)),
+    __metadata("design:paramtypes", [mongoose_2.Model,
+        mongoose_2.Model])
 ], SitesService);
 //# sourceMappingURL=sites.service.js.map

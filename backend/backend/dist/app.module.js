@@ -23,7 +23,7 @@ exports.AppModule = AppModule = __decorate([
         imports: [
             users_module_1.UsersModule,
             sites_module_1.SitesModule,
-            config_1.ConfigModule.forRoot(),
+            config_1.ConfigModule.forRoot({ isGlobal: true }),
             mongoose_1.MongooseModule.forRootAsync({
                 imports: [config_1.ConfigModule],
                 useFactory: async (configService) => ({

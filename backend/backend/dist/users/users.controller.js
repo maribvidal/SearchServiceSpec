@@ -20,6 +20,7 @@ const sites_service_1 = require("../sites/sites.service");
 const create_user_dto_1 = require("./dto/create-user.dto");
 const update_user_dto_1 = require("./dto/update-user.dto");
 const swagger_1 = require("@nestjs/swagger");
+const auth0_guard_1 = require("../auth/auth0.guard");
 let UsersController = class UsersController {
     usersService;
     sitesService;
@@ -27,26 +28,26 @@ let UsersController = class UsersController {
         this.usersService = usersService;
         this.sitesService = sitesService;
     }
-    isEmailBeingUsed(email) {
-        return this.usersService.isEmailBeingUsed(email);
+    isEmailBeingUsed(email, req) {
+        return this.usersService.isEmailBeingUsed(email, req.user.sub);
     }
     findOneByUserId(userId) {
         return this.sitesService.findByUserId(userId);
     }
-    regenerateApiKey(id) {
-        return this.usersService.regenerateApiKey(id);
+    regenerateApiKey(id, req) {
+        return this.usersService.regenerateApiKey(id, req.user.sub);
     }
     findOne(id) {
         return this.usersService.findOne(id);
     }
-    update(id, updateUserDto) {
-        return this.usersService.update(id, updateUserDto);
+    update(id, updateUserDto, req) {
+        return this.usersService.update(id, updateUserDto, req.user.sub);
     }
-    remove(id) {
-        return this.usersService.remove(id);
+    remove(id, req) {
+        return this.usersService.remove(id, req.user.sub);
     }
-    create(createUserDto) {
-        return this.usersService.create(createUserDto);
+    create(createUserDto, req) {
+        return this.usersService.create(createUserDto, req.user.sub);
     }
     findAll() {
         return this.usersService.findAll();
@@ -56,10 +57,12 @@ exports.UsersController = UsersController;
 __decorate([
     (0, common_1.Get)('/emails/:email'),
     (0, swagger_1.ApiOperation)({ summary: 'Revisar si un correo está registrado.' }),
+    (0, common_1.UseGuards)(auth0_guard_1.Auth0Guard),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('email')),
+    __param(1, (0, common_1.Req)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [String, Object]),
     __metadata("design:returntype", void 0)
 ], UsersController.prototype, "isEmailBeingUsed", null);
 __decorate([
@@ -74,10 +77,12 @@ __decorate([
 __decorate([
     (0, common_1.Patch)(':id/api-key'),
     (0, swagger_1.ApiOperation)({ summary: 'Generar o renovar el API Key de un usuario.' }),
+    (0, common_1.UseGuards)(auth0_guard_1.Auth0Guard),
     openapi.ApiResponse({ status: 200 }),
     __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Req)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [String, Object]),
     __metadata("design:returntype", void 0)
 ], UsersController.prototype, "regenerateApiKey", null);
 __decorate([
@@ -92,29 +97,35 @@ __decorate([
 __decorate([
     (0, common_1.Patch)(':id'),
     (0, swagger_1.ApiOperation)({ summary: 'Modificar la información de un usuario específico por medio de su id.' }),
+    (0, common_1.UseGuards)(auth0_guard_1.Auth0Guard),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Body)()),
+    __param(2, (0, common_1.Req)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, update_user_dto_1.UpdateUserDto]),
+    __metadata("design:paramtypes", [String, update_user_dto_1.UpdateUserDto, Object]),
     __metadata("design:returntype", void 0)
 ], UsersController.prototype, "update", null);
 __decorate([
     (0, common_1.Delete)(':id'),
     (0, swagger_1.ApiOperation)({ summary: 'Eliminar un usuario específico por medio de su id.' }),
+    (0, common_1.UseGuards)(auth0_guard_1.Auth0Guard),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Req)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [String, Object]),
     __metadata("design:returntype", void 0)
 ], UsersController.prototype, "remove", null);
 __decorate([
     (0, common_1.Post)(),
     (0, swagger_1.ApiOperation)({ summary: 'Crear un nuevo usuario.' }),
+    (0, common_1.UseGuards)(auth0_guard_1.Auth0Guard),
     openapi.ApiResponse({ status: 201, type: Object }),
     __param(0, (0, common_1.Body)()),
+    __param(1, (0, common_1.Req)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [create_user_dto_1.CreateUserDto]),
+    __metadata("design:paramtypes", [create_user_dto_1.CreateUserDto, Object]),
     __metadata("design:returntype", void 0)
 ], UsersController.prototype, "create", null);
 __decorate([

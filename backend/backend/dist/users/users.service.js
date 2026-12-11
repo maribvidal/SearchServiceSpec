@@ -24,9 +24,29 @@ let UsersService = class UsersService {
     constructor(userModel) {
         this.userModel = userModel;
     }
-    create(createUserDto) {
-        const createdUser = new this.userModel(createUserDto);
+    create(createUserDto, auth0Id) {
+        const createdUser = new this.userModel({ ...createUserDto, auth0Id });
         return createdUser.save();
+    }
+    async verifySelf(targetUserId, auth0Id) {
+        const currentUser = await this.userModel.findOne({ auth0Id }).exec();
+        if (!currentUser) {
+            throw new common_1.ForbiddenException('Usuario no registrado.');
+        }
+        if (currentUser._id.toString() !== targetUserId) {
+            throw new common_1.ForbiddenException('No tenés permiso para operar sobre otro usuario.');
+        }
+        return currentUser;
+    }
+    async isEmailBeingUsed(email, auth0Id) {
+        const user = await this.userModel.findOne({ email }).exec();
+        if (!user)
+            return null;
+        if (!user.auth0Id) {
+            user.auth0Id = auth0Id;
+            await user.save();
+        }
+        return { _id: user._id };
     }
     findAll() {
         return this.userModel.find().exec();
@@ -34,16 +54,16 @@ let UsersService = class UsersService {
     findOne(id) {
         return this.userModel.findById(id).exec();
     }
-    isEmailBeingUsed(email) {
-        return this.userModel.exists({ email: email }).exec();
-    }
-    update(id, updateUserDto) {
+    async update(id, updateUserDto, auth0Id) {
+        await this.verifySelf(id, auth0Id);
         return this.userModel.findByIdAndUpdate(id, updateUserDto, { returnDocument: 'after' }).exec();
     }
-    remove(id) {
+    async remove(id, auth0Id) {
+        await this.verifySelf(id, auth0Id);
         return this.userModel.findByIdAndDelete(id).exec();
     }
-    async regenerateApiKey(userId) {
+    async regenerateApiKey(userId, auth0Id) {
+        await this.verifySelf(userId, auth0Id);
         const newApiKey = (0, crypto_1.randomUUID)();
         const updatedUser = await this.userModel.findByIdAndUpdate(userId, { apiKey: newApiKey }, { returnDocument: 'after' }).exec();
         if (!updatedUser) {

@@ -1,10 +1,13 @@
-import { CreateSiteDto } from './dto/create-site.dto';
-import { UpdateSiteDto } from './dto/update-site.dto';
-import { Site } from './schemas/site.schema';
 import { Model } from 'mongoose';
+import { Site } from './schemas/site.schema';
+import { User } from '../users/schemas/user.schema';
+import { UpdateSiteDto } from './dto/update-site.dto';
+import { CreateSiteDto } from './dto/create-site.dto';
 export declare class SitesService {
     private siteModel;
-    constructor(siteModel: Model<Site>);
+    private userModel;
+    constructor(siteModel: Model<Site>, userModel: Model<User>);
+    private verifyOwnership;
     create(createSiteDto: CreateSiteDto): Promise<import("mongoose").Document<unknown, {}, Site, {}, import("mongoose").DefaultSchemaOptions> & Site & Required<{
         _id: import("mongoose").Types.ObjectId;
     }> & {
@@ -33,14 +36,14 @@ export declare class SitesService {
     } & {
         id: string;
     })[]>;
-    update(id: string, updateSiteDto: UpdateSiteDto): Promise<(import("mongoose").Document<unknown, {}, Site, {}, import("mongoose").DefaultSchemaOptions> & Site & Required<{
+    update(id: string, updateSiteDto: UpdateSiteDto, auth0Id: string): Promise<(import("mongoose").Document<unknown, {}, Site, {}, import("mongoose").DefaultSchemaOptions> & Site & Required<{
         _id: import("mongoose").Types.ObjectId;
     }> & {
         __v: number;
     } & {
         id: string;
     }) | null>;
-    remove(id: string): Promise<(import("mongoose").Document<unknown, {}, Site, {}, import("mongoose").DefaultSchemaOptions> & Site & Required<{
+    remove(id: string, auth0Id: string): Promise<(import("mongoose").Document<unknown, {}, Site, {}, import("mongoose").DefaultSchemaOptions> & Site & Required<{
         _id: import("mongoose").Types.ObjectId;
     }> & {
         __v: number;
