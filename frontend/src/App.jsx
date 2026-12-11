@@ -28,6 +28,8 @@ function App() {
   {/* Prestarle atención a la variable isAuthenticated */}
   useEffect(() => {
       async function checkEmail() {
+        if (!user?.email) return;
+
         // Revisar si existe el usuario
         if (user) {
           try {
@@ -36,17 +38,14 @@ function App() {
             if (isAuthenticated) {
               // Fijarse si es la primera vez que el usuario inicia sesión
               // en la página o no.
-              const call = await checkIfEmailIsBeingUsed(user.email);
-              let userId = call._id;
-
-              if (!call) {
-                const call2 = await createUser(user.name, user.email);
-                userId = call2._id;
-                console.log("Usuario creado con éxito.");
+              const doesUserExist = await checkIfEmailIsBeingUsed(user.email);
+              
+              if (doesUserExist?._id) {
+                setLoggedUserId((doesUserExist._id));
+              } else {
+                const createdUser = await createUser(user.name, user.email);
+                setLoggedUserId(createdUser._id);
               }
-
-              // Settear el id del usuario loggeado para ver quien crea cada sitio
-              setLoggedUserId(userId)
             }
           } catch (error) {
             console.log(error)
@@ -54,7 +53,7 @@ function App() {
         }
       }
       checkEmail()
-  }, [isAuthenticated])
+  }, [isAuthenticated, user])
 
   if (isLoading) return "Cargando...";
 

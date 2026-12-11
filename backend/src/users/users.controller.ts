@@ -12,24 +12,6 @@ export class UsersController {
     private readonly sitesService: SitesService
   ) {}
 
-  @Post()
-  @ApiOperation({ summary: 'Crear un nuevo usuario.' })
-  create(@Body() createUserDto: CreateUserDto) {
-    return this.usersService.create(createUserDto);
-  }
-
-  @Get()
-  @ApiOperation({ summary: 'Obtener todos los usuarios creados.' })
-  findAll() {
-    return this.usersService.findAll();
-  }
-
-  @Get(':id')
-  @ApiOperation({ summary: 'Obtener un usuario específico por su id.' })
-  findOne(@Param('id') id: string) {
-    return this.usersService.findOne(id);
-  }
-
   // No sé si este endpoint sea RESTful, consultarle a los profesores luego.
   @Get('/emails/:email')
   @ApiOperation({ summary: 'Revisar si un correo está registrado.' })
@@ -43,6 +25,12 @@ export class UsersController {
     return this.sitesService.findByUserId(userId);
   }
 
+  @Get(':id')
+  @ApiOperation({ summary: 'Obtener un usuario específico por su id.' })
+  findOne(@Param('id') id: string) {
+    return this.usersService.findOne(id);
+  }
+
   @Patch(':id')
   @ApiOperation({ summary: 'Modificar la información de un usuario específico por medio de su id.'})
   update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
@@ -53,5 +41,17 @@ export class UsersController {
   @ApiOperation({ summary: 'Eliminar un usuario específico por medio de su id.' })
   remove(@Param('id') id: string) {
     return this.usersService.remove(id);
+  }
+
+  @Post()
+  @ApiOperation({ summary: 'Crear un nuevo usuario.' })
+  create(@Body() createUserDto: CreateUserDto) {
+    return this.usersService.create(createUserDto);
+  }
+
+  @Get()
+  @ApiOperation({ summary: 'Obtener todos los usuarios creados.' })
+  findAll() {
+    return this.usersService.findAll();
   }
 }

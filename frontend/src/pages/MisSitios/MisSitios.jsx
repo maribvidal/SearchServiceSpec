@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { getSitesByUser } from '../../services/UsersService.js';
 import { updateSite, deleteSite } from '../../services/SitesService.js'; 
+import { validateJsFunction } from '../../utils/validators.js';
 
 import SiteCard from '../../components/SiteCard';
 import Modal from '../../components/Modal.jsx';
@@ -21,22 +22,23 @@ function MisSitios({ userId }) {
   const [msjError, setMsjError] = useState('');
 
   useEffect(() => {
+    if (!userId) return;
+
     const fetchSites = async () => {
-      if (userId) {
-        try {
-              const data = await getSitesByUser(userId);
-              setSites(data); // Guardamos el arreglo que nos mandó Nest.js
-        } catch (error) {
-              console.error("No se pudieron cargar los sitios", error);
-        } finally {
-              setIsLoading(false); 
-        }
-      }
+      setIsLoading(true);
+      try {
+        const data = await getSitesByUser(userId);
+        setSites(data);
+      } catch(error) {
+        console.error("No se pudieron cargar los sitios: ", error)
+      } finally {
+        setIsLoading(false);
+      } 
     };
 
     fetchSites();
   // El useEffect solo se vuelve a ejecutar si esta variable camba
-  }, [userId, sites]);
+  }, [userId]);
 
   const handleStartEdit = (site) => {
     setEditingSite({
@@ -57,11 +59,10 @@ function MisSitios({ userId }) {
 
     try {
       // Client-side validation
-      const funcRegex = /^function\s+\w+\(\w*\)\s*{(\s*\w*)*}/;
-      if (!funcRegex.test(siteUpdateInfo.docextr))
-        throw SyntaxError("La función pasada en el campo documentExtractor no es válida.")
-      if (siteUpdateInfo.pageres != '' && !funcRegex.test(siteUpdateInfo.pageres))
-        throw SyntaxError("La función pasada en el campo pageResolver no es válida.")
+      validateJsFunction(siteUpdateInfo.docextr, 'documentExtractor');
+      if (siteUpdateInfo.pageres.trim() !== '') {
+        validateJsFunction(siteUpdateInfo.pageres, 'pageResolver');
+      }
 
       const datosActualizados = {
         depthLevel: parseInt(siteUpdateInfo.depthlevel, 10),
@@ -99,6 +100,7 @@ function MisSitios({ userId }) {
       // 2. Si salió bien, actualizamos la lista local y cerramos el modal
       setSites(sites.filter(site => site._id !== siteId));
       setDeletingSite(null);
+    // eslint-disable-next-line no-unused-vars
     } catch (error) {
       // 3. Si falló, mostramos el popup de error
       setMsjError("No se pudo eliminar el sitio en el servidor.");

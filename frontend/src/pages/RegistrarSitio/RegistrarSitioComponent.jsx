@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { createSite } from '../../services/SitesService.js';
 import { useNavigate } from 'react-router-dom';
+import { validateJsFunction } from '../../utils/validators.js';
 
 import RegistrarSitioForm from './RegistrarSitioForm';
 
@@ -23,11 +24,10 @@ function RegistrarSitioComponent({ userId }) {
 
         try {
             // Client-side validation
-            const funcRegex = /^function\s+\w+\(\w*\)\s*{(\s*\w*)*}/;
-            if (!funcRegex.test(siteCreateInfo.docextr))
-                throw SyntaxError("La función pasada en el campo documentExtractor no es válida.")
-            if (siteCreateInfo.pageres != '' && !funcRegex.test(siteCreateInfo.pageres))
-                throw SyntaxError("La función pasada en el campo pageResolver no es válida.")
+            validateJsFunction(siteCreateInfo.docextr, 'documentExtractor');
+            if (siteCreateInfo.pageres.trim() !== '') {
+                validateJsFunction(siteCreateInfo.pageres, 'pageResolver');
+            }
             
             // Juntar todos los datos que se van a enviar en un solo objeto
             const siteData = {

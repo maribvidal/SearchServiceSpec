@@ -21,7 +21,7 @@ export const createSite = async (siteData, userId) => {
 
 export const updateSite = async (siteId, siteData) => {
     try {
-        const response = await testAPI.patch(`sites/${siteId}`, siteData)
+        const response = await testAPI.patch(`/sites/${siteId}`, siteData)
         return response.data;
     } catch (error) {
         console.error(error)
