@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, Req } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { SitesService } from '../sites/sites.service';
 import { CreateUserDto } from './dto/create-user.dto';
@@ -16,8 +16,8 @@ export class UsersController {
   // No sé si este endpoint sea RESTful, consultarle a los profesores luego.
   @Get('/emails/:email')
   @ApiOperation({ summary: 'Revisar si un correo está registrado.' })
-  isEmailBeingUsed(@Param('email') email: string) {
-    return this.usersService.isEmailBeingUsed(email);
+  isEmailBeingUsed(@Param('email') email: string, @Req() req: any) {
+    return this.usersService.isEmailBeingUsed(email, req.user.sub);
   }
 
   @Get(':userId/sites')
@@ -29,8 +29,8 @@ export class UsersController {
   @Patch(':id/api-key')
   @ApiOperation({ summary: 'Generar o renovar el API Key de un usuario.' })
   @UseGuards(Auth0Guard)
-  regenerateApiKey(@Param('id') id: string) {
-    return this.usersService.regenerateApiKey(id);
+  regenerateApiKey(@Param('id') id: string, @Req() req: any) {
+    return this.usersService.regenerateApiKey(id, req.user.sub);
   }
 
   @Get(':id')
@@ -42,22 +42,22 @@ export class UsersController {
   @Patch(':id')
   @ApiOperation({ summary: 'Modificar la información de un usuario específico por medio de su id.'})
   @UseGuards(Auth0Guard)
-  update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
-    return this.usersService.update(id, updateUserDto);
+  update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto, @Req() req: any) {
+    return this.usersService.update(id, updateUserDto, req.user.sub);
   }
 
   @Delete(':id')
   @ApiOperation({ summary: 'Eliminar un usuario específico por medio de su id.' })
   @UseGuards(Auth0Guard)
-  remove(@Param('id') id: string) {
-    return this.usersService.remove(id);
+  remove(@Param('id') id: string, @Req() req: any) {
+    return this.usersService.remove(id, req.user.sub);
   }
 
   @Post()
   @ApiOperation({ summary: 'Crear un nuevo usuario.' })
   @UseGuards(Auth0Guard)
-  create(@Body() createUserDto: CreateUserDto) {
-    return this.usersService.create(createUserDto);
+  create(@Body() createUserDto: CreateUserDto, @Req() req: any) {
+    return this.usersService.create(createUserDto, req.user.sub);
   }
 
   @Get()

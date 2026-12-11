@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
+import { Controller, Req, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
 import { SitesService } from './sites.service';
 import { CreateSiteDto } from './dto/create-site.dto';
 import { UpdateSiteDto } from './dto/update-site.dto';
@@ -31,14 +31,14 @@ export class SitesController {
   @Patch(':id')
   @ApiOperation({ summary: 'Modificar la información de un sitio específico por medio de su id. (No se pueden modificar los siguientes campos: name, url, userId)'})
   @UseGuards(Auth0Guard)
-  update(@Param('id') id: string, @Body() updateSiteDto: UpdateSiteDto) {
-    return this.sitesService.update(id, updateSiteDto);
+  update(@Param('id') id: string, @Body() updateSiteDto: UpdateSiteDto, @Req() req: any) {
+    return this.sitesService.update(id, updateSiteDto, req.user.sub);
   }
 
   @Delete(':id')
   @ApiOperation({ summary: 'Eliminar un sitio específico por medio de su id.' })
   @UseGuards(Auth0Guard)
-  remove(@Param('id') id: string) {
-    return this.sitesService.remove(id);
+  remove(@Param('id') id: string, @Req() req: any) {
+    return this.sitesService.remove(id, req.user.sub);
   }
 }
