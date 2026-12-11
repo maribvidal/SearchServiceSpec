@@ -48,7 +48,8 @@ export class UsersService {
     return this.userModel.find().exec();
   }
 
-  findOne(id: string) {
+  async findOne(id: string, auth0Id: string) {
+    await this.verifySelf(id, auth0Id);
     return this.userModel.findById(id).exec();
   }
 

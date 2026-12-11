@@ -36,8 +36,9 @@ export class UsersController {
 
   @Get(':id')
   @ApiOperation({ summary: 'Obtener un usuario específico por su id.' })
-  findOne(@Param('id') id: string) {
-    return this.usersService.findOne(id);
+  @UseGuards(Auth0Guard)
+  findOne(@Param('id') id: string, @Req() req: any) {
+    return this.usersService.findOne(id, req.user.sub);
   }
 
   @Patch(':id')

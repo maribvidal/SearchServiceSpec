@@ -23,7 +23,7 @@ export declare class UsersService {
     } & {
         id: string;
     })[]>;
-    findOne(id: string): Promise<(import("mongoose").Document<unknown, {}, User, {}, import("mongoose").DefaultSchemaOptions> & User & Required<{
+    findOne(id: string, auth0Id: string): Promise<(import("mongoose").Document<unknown, {}, User, {}, import("mongoose").DefaultSchemaOptions> & User & Required<{
         _id: import("mongoose").Types.ObjectId;
     }> & {
         __v: number;

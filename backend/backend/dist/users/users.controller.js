@@ -37,8 +37,8 @@ let UsersController = class UsersController {
     regenerateApiKey(id, req) {
         return this.usersService.regenerateApiKey(id, req.user.sub);
     }
-    findOne(id) {
-        return this.usersService.findOne(id);
+    findOne(id, req) {
+        return this.usersService.findOne(id, req.user.sub);
     }
     update(id, updateUserDto, req) {
         return this.usersService.update(id, updateUserDto, req.user.sub);
@@ -88,10 +88,12 @@ __decorate([
 __decorate([
     (0, common_1.Get)(':id'),
     (0, swagger_1.ApiOperation)({ summary: 'Obtener un usuario específico por su id.' }),
+    (0, common_1.UseGuards)(auth0_guard_1.Auth0Guard),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Req)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [String, Object]),
     __metadata("design:returntype", void 0)
 ], UsersController.prototype, "findOne", null);
 __decorate([

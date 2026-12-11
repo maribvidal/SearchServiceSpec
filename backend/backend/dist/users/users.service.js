@@ -51,7 +51,8 @@ let UsersService = class UsersService {
     findAll() {
         return this.userModel.find().exec();
     }
-    findOne(id) {
+    async findOne(id, auth0Id) {
+        await this.verifySelf(id, auth0Id);
         return this.userModel.findById(id).exec();
     }
     async update(id, updateUserDto, auth0Id) {
