@@ -11,7 +11,7 @@ import { SnapshotsModule } from './snapshots/snapshots.module';
   imports: [
     UsersModule, 
     SitesModule,
-    ConfigModule.forRoot(),
+    ConfigModule.forRoot({ isGlobal: true }),
     MongooseModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: async (configService: ConfigService) => ({

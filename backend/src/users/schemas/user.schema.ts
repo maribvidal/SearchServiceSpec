@@ -12,6 +12,9 @@ export class User extends Document {
 
   @Prop({ unique: true, default: () => randomUUID() })
   apiKey: string;
+
+  @Prop({ unique: true, sparse: true })
+  auth0Id?: string;
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);

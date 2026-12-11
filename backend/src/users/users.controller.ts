@@ -1,9 +1,10 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { SitesService } from '../sites/sites.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { ApiOperation } from '@nestjs/swagger';
+import { Auth0Guard } from '../auth/auth0.guard';
 
 @Controller('users')
 export class UsersController {
@@ -27,6 +28,7 @@ export class UsersController {
 
   @Patch(':id/api-key')
   @ApiOperation({ summary: 'Generar o renovar el API Key de un usuario.' })
+  @UseGuards(Auth0Guard)
   regenerateApiKey(@Param('id') id: string) {
     return this.usersService.regenerateApiKey(id);
   }
@@ -39,18 +41,21 @@ export class UsersController {
 
   @Patch(':id')
   @ApiOperation({ summary: 'Modificar la información de un usuario específico por medio de su id.'})
+  @UseGuards(Auth0Guard)
   update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
     return this.usersService.update(id, updateUserDto);
   }
 
   @Delete(':id')
   @ApiOperation({ summary: 'Eliminar un usuario específico por medio de su id.' })
+  @UseGuards(Auth0Guard)
   remove(@Param('id') id: string) {
     return this.usersService.remove(id);
   }
 
   @Post()
   @ApiOperation({ summary: 'Crear un nuevo usuario.' })
+  @UseGuards(Auth0Guard)
   create(@Body() createUserDto: CreateUserDto) {
     return this.usersService.create(createUserDto);
   }

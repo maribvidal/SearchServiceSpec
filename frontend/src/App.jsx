@@ -3,6 +3,7 @@ import './App.css'
 import { useEffect, useState } from 'react';
 import { Routes, Route } from 'react-router-dom'
 import { useAuth0 } from "@auth0/auth0-react";
+import { setupAuthInterceptor } from './services/api.js';
 
 import Navbar from './components/Navbar.jsx'
 import MisSitios from './pages/MisSitios/MisSitios.jsx'
@@ -19,7 +20,12 @@ function App() {
     isAuthenticated,
     loginWithRedirect: login, // Starts the login flow
     user, // User profile
+    getAccessTokenSilently,
   } = useAuth0();
+
+  useEffect(() => {
+    setupAuthInterceptor(getAccessTokenSilently);
+  }, [getAccessTokenSilently]);
 
   const signup = () => {
       login({ authorizationParams: { screen_hint: "signup" } });
