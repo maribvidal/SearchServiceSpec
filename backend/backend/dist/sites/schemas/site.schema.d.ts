@@ -20,15 +20,6 @@ export declare const SiteSchema: mongoose.Schema<Site, mongoose.Model<Site, any,
 }, "id"> & mongoose.HydratedDocumentOverrides<{
     id: string;
 }>, {
-    _id?: mongoose.SchemaDefinitionProperty<mongoose.Types.ObjectId, Site, mongoose.Document<unknown, {}, Site, {
-        id: string;
-    }, mongoose.DefaultSchemaOptions> & Omit<Site & Required<{
-        _id: mongoose.Types.ObjectId;
-    }> & {
-        __v: number;
-    }, "id"> & mongoose.HydratedDocumentOverrides<{
-        id: string;
-    }>> | undefined;
     name?: mongoose.SchemaDefinitionProperty<string, Site, mongoose.Document<unknown, {}, Site, {
         id: string;
     }, mongoose.DefaultSchemaOptions> & Omit<Site & Required<{
@@ -38,7 +29,25 @@ export declare const SiteSchema: mongoose.Schema<Site, mongoose.Model<Site, any,
     }, "id"> & mongoose.HydratedDocumentOverrides<{
         id: string;
     }>> | undefined;
+    _id?: mongoose.SchemaDefinitionProperty<mongoose.Types.ObjectId, Site, mongoose.Document<unknown, {}, Site, {
+        id: string;
+    }, mongoose.DefaultSchemaOptions> & Omit<Site & Required<{
+        _id: mongoose.Types.ObjectId;
+    }> & {
+        __v: number;
+    }, "id"> & mongoose.HydratedDocumentOverrides<{
+        id: string;
+    }>> | undefined;
     url?: mongoose.SchemaDefinitionProperty<string, Site, mongoose.Document<unknown, {}, Site, {
+        id: string;
+    }, mongoose.DefaultSchemaOptions> & Omit<Site & Required<{
+        _id: mongoose.Types.ObjectId;
+    }> & {
+        __v: number;
+    }, "id"> & mongoose.HydratedDocumentOverrides<{
+        id: string;
+    }>> | undefined;
+    userId?: mongoose.SchemaDefinitionProperty<User, Site, mongoose.Document<unknown, {}, Site, {
         id: string;
     }, mongoose.DefaultSchemaOptions> & Omit<Site & Required<{
         _id: mongoose.Types.ObjectId;
@@ -75,15 +84,6 @@ export declare const SiteSchema: mongoose.Schema<Site, mongoose.Model<Site, any,
         id: string;
     }>> | undefined;
     pageResolver?: mongoose.SchemaDefinitionProperty<string | undefined, Site, mongoose.Document<unknown, {}, Site, {
-        id: string;
-    }, mongoose.DefaultSchemaOptions> & Omit<Site & Required<{
-        _id: mongoose.Types.ObjectId;
-    }> & {
-        __v: number;
-    }, "id"> & mongoose.HydratedDocumentOverrides<{
-        id: string;
-    }>> | undefined;
-    userId?: mongoose.SchemaDefinitionProperty<User, Site, mongoose.Document<unknown, {}, Site, {
         id: string;
     }, mongoose.DefaultSchemaOptions> & Omit<Site & Required<{
         _id: mongoose.Types.ObjectId;

@@ -4,6 +4,8 @@ import { Model } from 'mongoose';
 import { CreateUserDto } from './dto/create-user.dto';
 import { User } from './schemas/user.schema';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { randomUUID } from 'crypto';
+import { NotFoundException } from '@nestjs/common';
 
 @Injectable()
 export class UsersService {
@@ -36,7 +38,19 @@ export class UsersService {
     return this.userModel.findByIdAndDelete(id).exec();
   }
 
-  regenerateApiKey(userId: string) {
-    
+  async regenerateApiKey(userId: string) {
+    const newApiKey = randomUUID();
+
+    const updatedUser = await this.userModel.findByIdAndUpdate(
+      userId, 
+      { apiKey: newApiKey },
+      { returnDocument: 'after' },
+    ).exec()
+
+    if (!updatedUser) {
+      throw new NotFoundException(`No se encontró un usuario con el id ${userId}`);
+    }
+
+    return { apiKey: updatedUser.apiKey };
   }
 }

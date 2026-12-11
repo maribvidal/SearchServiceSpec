@@ -17,6 +17,8 @@ const common_1 = require("@nestjs/common");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
 const user_schema_1 = require("./schemas/user.schema");
+const crypto_1 = require("crypto");
+const common_2 = require("@nestjs/common");
 let UsersService = class UsersService {
     userModel;
     constructor(userModel) {
@@ -40,6 +42,14 @@ let UsersService = class UsersService {
     }
     remove(id) {
         return this.userModel.findByIdAndDelete(id).exec();
+    }
+    async regenerateApiKey(userId) {
+        const newApiKey = (0, crypto_1.randomUUID)();
+        const updatedUser = await this.userModel.findByIdAndUpdate(userId, { apiKey: newApiKey }, { returnDocument: 'after' }).exec();
+        if (!updatedUser) {
+            throw new common_2.NotFoundException(`No se encontró un usuario con el id ${userId}`);
+        }
+        return { apiKey: updatedUser.apiKey };
     }
 };
 exports.UsersService = UsersService;

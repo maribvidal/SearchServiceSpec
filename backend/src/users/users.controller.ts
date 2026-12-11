@@ -25,6 +25,12 @@ export class UsersController {
     return this.sitesService.findByUserId(userId);
   }
 
+  @Patch(':id/api-key')
+  @ApiOperation({ summary: 'Generar o renovar el API Key de un usuario.' })
+  regenerateApiKey(@Param('id') id: string) {
+    return this.usersService.regenerateApiKey(id);
+  }
+
   @Get(':id')
   @ApiOperation({ summary: 'Obtener un usuario específico por su id.' })
   findOne(@Param('id') id: string) {

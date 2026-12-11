@@ -14,6 +14,7 @@ const app_service_1 = require("./app.service");
 const users_module_1 = require("./users/users.module");
 const sites_module_1 = require("./sites/sites.module");
 const mongoose_1 = require("@nestjs/mongoose");
+const snapshots_module_1 = require("./snapshots/snapshots.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -29,7 +30,8 @@ exports.AppModule = AppModule = __decorate([
                     uri: configService.get('MONGODB_CONNECTION'),
                 }),
                 inject: [config_1.ConfigService],
-            })
+            }),
+            snapshots_module_1.SnapshotsModule
         ],
         controllers: [app_controller_1.AppController],
         providers: [app_service_1.AppService],

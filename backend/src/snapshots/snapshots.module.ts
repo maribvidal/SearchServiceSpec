@@ -10,7 +10,7 @@ import { Snapshot, SnapshotSchema } from './schemas/snapshot.schema';
   imports: [MongooseModule.forFeature(
       [
         { name: Snapshot.name, schema: SnapshotSchema },
-        { name: CrawledDocument.name, schema: CrawledDocumentSchema }
+        { name: CrawledDocument.name, schema: CrawledDocumentSchema },
         { name: Site.name, schema: SiteSchema },
     ])],
   controllers: [SnapshotsController],

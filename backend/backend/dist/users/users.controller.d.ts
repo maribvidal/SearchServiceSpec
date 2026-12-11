@@ -16,6 +16,9 @@ export declare class UsersController {
     } & {
         id: string;
     })[]>;
+    regenerateApiKey(id: string): Promise<{
+        apiKey: string;
+    }>;
     findOne(id: string): Promise<(import("mongoose").Document<unknown, {}, import("./schemas/user.schema").User, {}, import("mongoose").DefaultSchemaOptions> & import("./schemas/user.schema").User & Required<{
         _id: import("mongoose").Types.ObjectId;
     }> & {

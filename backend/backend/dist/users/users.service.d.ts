@@ -43,4 +43,7 @@ export declare class UsersService {
     } & {
         id: string;
     }) | null>;
+    regenerateApiKey(userId: string): Promise<{
+        apiKey: string;
+    }>;
 }

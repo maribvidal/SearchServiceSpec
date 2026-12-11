@@ -33,6 +33,9 @@ let UsersController = class UsersController {
     findOneByUserId(userId) {
         return this.sitesService.findByUserId(userId);
     }
+    regenerateApiKey(id) {
+        return this.usersService.regenerateApiKey(id);
+    }
     findOne(id) {
         return this.usersService.findOne(id);
     }
@@ -68,6 +71,15 @@ __decorate([
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", void 0)
 ], UsersController.prototype, "findOneByUserId", null);
+__decorate([
+    (0, common_1.Patch)(':id/api-key'),
+    (0, swagger_1.ApiOperation)({ summary: 'Generar o renovar el API Key de un usuario.' }),
+    openapi.ApiResponse({ status: 200 }),
+    __param(0, (0, common_1.Param)('id')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], UsersController.prototype, "regenerateApiKey", null);
 __decorate([
     (0, common_1.Get)(':id'),
     (0, swagger_1.ApiOperation)({ summary: 'Obtener un usuario específico por su id.' }),
