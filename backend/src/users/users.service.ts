@@ -35,4 +35,8 @@ export class UsersService {
   remove(id: string) {
     return this.userModel.findByIdAndDelete(id).exec();
   }
+
+  regenerateApiKey(userId: string) {
+    
+  }
 }
