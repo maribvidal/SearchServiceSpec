@@ -25,6 +25,12 @@ export class Site extends Document {
 
   @Prop({ type: mongoose.Schema.Types.ObjectId, ref: 'User' })
   userId: User; 
+
+  @Prop({ default: null })
+  lastCrawledAt?: Date;
+
+  @Prop({ enum: ['idle', 'running', 'error'], default: 'idle' })
+  crawlStatus: string;
 }
 
 export const SiteSchema = SchemaFactory.createForClass(Site);

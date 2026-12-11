@@ -54,6 +54,8 @@ let Site = class Site extends mongoose_2.Document {
     documentExtractor;
     pageResolver;
     userId;
+    lastCrawledAt;
+    crawlStatus;
 };
 exports.Site = Site;
 __decorate([
@@ -84,6 +86,14 @@ __decorate([
     (0, mongoose_1.Prop)({ type: mongoose_2.default.Schema.Types.ObjectId, ref: 'User' }),
     __metadata("design:type", user_schema_1.User)
 ], Site.prototype, "userId", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({ default: null }),
+    __metadata("design:type", Date)
+], Site.prototype, "lastCrawledAt", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({ enum: ['idle', 'running', 'error'], default: 'idle' }),
+    __metadata("design:type", String)
+], Site.prototype, "crawlStatus", void 0);
 exports.Site = Site = __decorate([
     (0, mongoose_1.Schema)()
 ], Site);
