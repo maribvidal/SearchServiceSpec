@@ -24,7 +24,7 @@ export class Site extends Document {
   pageResolver?: string;
 
   @Prop({ type: mongoose.Schema.Types.ObjectId, ref: 'User' })
-  userId: User; 
+  userId: string; 
 
   @Prop({ default: null })
   lastCrawledAt?: Date;

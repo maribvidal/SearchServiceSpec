@@ -1,5 +1,4 @@
 import mongoose, { Document } from 'mongoose';
-import { User } from '../../users/schemas/user.schema';
 export declare class Site extends Document {
     name: string;
     url: string;
@@ -7,7 +6,7 @@ export declare class Site extends Document {
     captureFrequency: number;
     documentExtractor: string;
     pageResolver?: string;
-    userId: User;
+    userId: string;
     lastCrawledAt?: Date;
     crawlStatus: string;
 }
@@ -83,7 +82,7 @@ export declare const SiteSchema: mongoose.Schema<Site, mongoose.Model<Site, any,
     }, "id"> & mongoose.HydratedDocumentOverrides<{
         id: string;
     }>> | undefined;
-    userId?: mongoose.SchemaDefinitionProperty<User, Site, mongoose.Document<unknown, {}, Site, {
+    userId?: mongoose.SchemaDefinitionProperty<string, Site, mongoose.Document<unknown, {}, Site, {
         id: string;
     }, mongoose.DefaultSchemaOptions> & Omit<Site & Required<{
         _id: mongoose.Types.ObjectId;

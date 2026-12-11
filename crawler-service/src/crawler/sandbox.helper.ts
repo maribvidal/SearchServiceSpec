@@ -23,7 +23,7 @@ function extractFunctionName(code: string): string {
   if (!match) {
     throw new Error('El script debe declarar una función con formato: function nombre(request, response) { ... }');
   }
-  return match[3];
+  return match[1];
 }
 
 /**

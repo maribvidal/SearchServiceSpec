@@ -45,7 +45,6 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.SiteSchema = exports.Site = void 0;
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = __importStar(require("mongoose"));
-const user_schema_1 = require("../../users/schemas/user.schema");
 let Site = class Site extends mongoose_2.Document {
     name;
     url;
@@ -84,7 +83,7 @@ __decorate([
 ], Site.prototype, "pageResolver", void 0);
 __decorate([
     (0, mongoose_1.Prop)({ type: mongoose_2.default.Schema.Types.ObjectId, ref: 'User' }),
-    __metadata("design:type", user_schema_1.User)
+    __metadata("design:type", String)
 ], Site.prototype, "userId", void 0);
 __decorate([
     (0, mongoose_1.Prop)({ default: null }),
