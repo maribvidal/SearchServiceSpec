@@ -31,28 +31,41 @@ function MonitorearAccesoPage() {
 
   if (isLoading) return <h2>Cargando monitoreo...</h2>;
 
+  const crawlStatus = site?.crawlStatus || 'idle';
+
   return (
     <section>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div className="section-header">
         <h2>Monitorear acceso — {site?.name}</h2>
         <LinkButton location="/" buttonId="volver-sitios" buttonText="Volver a Mis sitios" />
       </div>
 
-      <div style={{ margin: '16px 0', padding: '12px', border: '1px solid #ccc', borderRadius: '6px' }}>
-        <p><strong>URL:</strong> {site?.url}</p>
-        <p><strong>Estado actual del crawler:</strong> {site?.crawlStatus || 'idle'}</p>
-        <p><strong>Frecuencia configurada:</strong> cada {site?.captureFrequency} minuto(s)</p>
-        <p>
+      <div className="card" style={{ marginBottom: '24px' }}>
+        <p style={{ margin: '0 0 8px' }}>
+          <strong>URL:</strong> {site?.url}
+        </p>
+        <p style={{ margin: '0 0 8px' }}>
+          <strong>Estado actual del crawler:</strong>{' '}
+          <span className={`badge badge-${crawlStatus}`}>{crawlStatus}</span>
+        </p>
+        <p style={{ margin: '0 0 8px' }}>
+          <strong>Frecuencia configurada:</strong> cada {site?.captureFrequency} minuto(s)
+        </p>
+        <p style={{ margin: 0 }}>
           <strong>Última captura:</strong>{' '}
-          {site?.lastCrawledAt ? new Date(site.lastCrawledAt).toLocaleString('es-AR') : 'Nunca'}
+          {site?.lastCrawledAt
+            ? new Date(site.lastCrawledAt).toLocaleString('es-AR')
+            : 'Nunca'}
         </p>
       </div>
 
       <h3>Historial de ejecuciones</h3>
       {snapshots.length === 0 ? (
-        <p>Sin ejecuciones registradas todavía.</p>
+        <div className="card">
+          <p style={{ margin: 0 }}>Sin ejecuciones registradas todavía.</p>
+        </div>
       ) : (
-        <table border="1" cellPadding="8" style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <table className="data-table">
           <thead>
             <tr>
               <th>Inicio</th>
@@ -66,8 +79,14 @@ function MonitorearAccesoPage() {
             {snapshots.map((snap) => (
               <tr key={snap._id}>
                 <td>{new Date(snap.startedAt).toLocaleString('es-AR')}</td>
-                <td>{snap.finishedAt ? new Date(snap.finishedAt).toLocaleString('es-AR') : 'En curso'}</td>
-                <td>{snap.status}</td>
+                <td>
+                  {snap.finishedAt
+                    ? new Date(snap.finishedAt).toLocaleString('es-AR')
+                    : 'En curso'}
+                </td>
+                <td>
+                  <span className={`badge badge-${snap.status}`}>{snap.status}</span>
+                </td>
                 <td>{snap.pagesVisited}</td>
                 <td>{snap.errorMessage || 'OK'}</td>
               </tr>

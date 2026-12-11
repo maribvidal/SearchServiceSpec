@@ -67,23 +67,17 @@ function App() {
   if (isLoading) return "Cargando...";
 
   return (
-    <>
-      {/* Encabezado de la página */}
-      <header>
+    <div className="app-container">
+      <header className="app-header">
         <h1>Search Service Spec</h1>
       </header>
 
-      {/* Revisar si el usuario está autenticado o no */}
-      { isAuthenticated ? (
+      {isAuthenticated ? (
         <>
-          {/* Barra de navegación */}
-          <Navbar/>
-
-          {/* Cuerpo principal */}
+          <Navbar />
+          <p className="welcome-text">¡Bienvenido de nuevo, {user.name}!</p>
           <main>
-            <p>¡Bienvenido de nuevo {user.name}!</p>
             <Routes>
-              {/* Por ahora, hacer que MisSitios sea la página inicial por defecto */}
               <Route path="/" element={<MisSitios userId={loggedUserId} />} />
               <Route path="/registrarsitio" element={<RegistrarSitioPage userId={loggedUserId} />} />
               <Route path="/micuenta" element={<MiCuentaPage userId={loggedUserId} />} />
@@ -94,13 +88,19 @@ function App() {
           </main>
         </>
       ) : (
-        <>
-          <button onClick={signup}>Registrar cuenta</button>
-          <button onClick={login}>Iniciar sesión</button>
-        </>
-      ) }
-    </>
-  )
+        <div className="card auth-hero">
+          <h2>Administración de Búsquedas</h2>
+          <p className="welcome-text">
+            Iniciá sesión o creá una cuenta para registrar sitios, revisar capturas y obtener tu API Key.
+          </p>
+          <div className="auth-hero-actions">
+            <button className="btn-primary" onClick={login}>Iniciar sesión</button>
+            <button onClick={signup}>Registrar cuenta</button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
 }
 
 export default App

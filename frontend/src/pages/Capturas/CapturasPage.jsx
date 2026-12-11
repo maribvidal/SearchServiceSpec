@@ -24,7 +24,7 @@ function CapturasPage() {
         setSite(siteData);
         setSnapshots(snapshotsData);
         if (snapshotsData.length > 0) {
-          setSelectedSnapshotId(snapshotsData._id);
+          setSelectedSnapshotId(snapshotsData[0]._id);
         }
       } catch (error) {
         console.error('Error cargando capturas:', error);
@@ -61,58 +61,54 @@ function CapturasPage() {
 
   return (
     <section>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div className="section-header">
         <h2>{site?.name || 'Sitio'} — Capturas</h2>
         <LinkButton location="/" buttonId="volver-sitios" buttonText="Volver a Mis sitios" />
       </div>
 
       {snapshots.length === 0 ? (
-        <p>Todavía no hay capturas registradas para este sitio. Esperá a que el crawler ejecute su primer ciclo.</p>
+        <div className="card">
+          <p>
+            Todavía no hay capturas registradas para este sitio. Esperá a que el crawler ejecute su
+            primer ciclo.
+          </p>
+        </div>
       ) : (
-        <div style={{ display: 'flex', gap: '24px', marginTop: '16px', alignItems: 'flex-start' }}>
+        <div className="capturas-layout">
           {/* Columna izquierda: Capturas */}
-          <div style={{ minWidth: '220px' }}>
-            <h3>Capturas</h3>
-            <ul style={{ listStyle: 'none', padding: 0 }}>
-              {snapshots.map((snap) => (
-                <li key={snap._id} style={{ marginBottom: '8px' }}>
-                  <button
-                    onClick={() => setSelectedSnapshotId(snap._id)}
-                    style={{
-                      width: '100%',
-                      textAlign: 'left',
-                      fontWeight: snap._id === selectedSnapshotId ? 'bold' : 'normal',
-                      padding: '8px',
-                    }}
-                  >
-                    {new Date(snap.startedAt).toLocaleString('es-AR')}
-                    <br />
-                    <small>Estado: {snap.status} ({snap.pagesVisited} págs.)</small>
-                  </button>
-                </li>
-              ))}
-            </ul>
+          <div className="card capturas-sidebar">
+            <h3 style={{ margin: '0 0 8px' }}>Capturas</h3>
+            {snapshots.map((snap) => (
+              <button
+                key={snap._id}
+                type="button"
+                onClick={() => setSelectedSnapshotId(snap._id)}
+                className={`snapshot-btn ${snap._id === selectedSnapshotId ? 'active' : ''}`}
+              >
+                <div>{new Date(snap.startedAt).toLocaleString('es-AR')}</div>
+                <div style={{ marginTop: '4px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span className={`badge badge-${snap.status}`}>{snap.status}</span>
+                  <small>{snap.pagesVisited} págs.</small>
+                </div>
+              </button>
+            ))}
           </div>
 
           {/* Columna derecha: Información extraída */}
-          <div style={{ flex: 1 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3>Información extraída ({documents.length} documentos)</h3>
-              <button onClick={handleCopyAll} disabled={documents.length === 0}>
+          <div className="card">
+            <div className="section-header">
+              <h3 style={{ margin: 0 }}>Información extraída ({documents.length} documentos)</h3>
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={handleCopyAll}
+                disabled={documents.length === 0}
+              >
                 {copied ? '¡Copiado!' : 'Copiar todo'}
               </button>
             </div>
 
-            <pre
-              style={{
-                background: '#f4f4f4',
-                padding: '12px',
-                borderRadius: '6px',
-                maxHeight: '500px',
-                overflow: 'auto',
-                textAlign: 'left',
-              }}
-            >
+            <pre className="code-viewer">
               {documents.length > 0
                 ? JSON.stringify(extractedPayload, null, 2)
                 : 'Esta captura no extrajo documentos.'}

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { getSitesByUser } from '../../services/UsersService.js';
-import { updateSite, deleteSite } from '../../services/SitesService.js'; 
+import { updateSite, deleteSite } from '../../services/SitesService.js';
 import { validateJsFunction } from '../../utils/validators.js';
 
 import SiteCard from '../../components/SiteCard';
@@ -8,16 +8,19 @@ import Modal from '../../components/Modal.jsx';
 import ModificarSitioForm from './ModificarSitioForm.jsx';
 import Popup from '../../components/Popup.jsx';
 
+const ITEMS_PER_PAGE = 4;
+
 function MisSitios({ userId }) {
-  const [sites, setSites] = useState([]); // Con esto mantengo la información de los sitios en la página
+  const [sites, setSites] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
   const [editingSite, setEditingSite] = useState(null);
   const [deletingSite, setDeletingSite] = useState(null);
   const [siteUpdateInfo, setSiteUpdateInfo] = useState({
-      depthlevel: '',
-      captfreq: '',
-      docextr: '',
-      pageres: ''
+    depthlevel: '',
+    captfreq: '',
+    docextr: '',
+    pageres: '',
   });
   const [msjError, setMsjError] = useState('');
 
@@ -29,36 +32,34 @@ function MisSitios({ userId }) {
       try {
         const data = await getSitesByUser(userId);
         setSites(data);
-      } catch(error) {
-        console.error("No se pudieron cargar los sitios: ", error)
+        setCurrentPage(1);
+      } catch (error) {
+        console.error('No se pudieron cargar los sitios: ', error);
       } finally {
         setIsLoading(false);
-      } 
+      }
     };
 
     fetchSites();
-  // El useEffect solo se vuelve a ejecutar si esta variable camba
   }, [userId]);
 
   const handleStartEdit = (site) => {
     setEditingSite({
       id: site._id,
-      name: site.name
+      name: site.name,
     });
     setSiteUpdateInfo({
       depthlevel: site.depthLevel || '',
       captfreq: site.captureFrequency || '',
       docextr: site.documentExtractor || '',
-      pageres: site.pageResolver || ''
+      pageres: site.pageResolver || '',
     });
   };
 
-  // Al enviar los cambios desde el Modal
   const handleUpdateSubmit = async (event) => {
     event.preventDefault();
 
     try {
-      // Client-side validation
       validateJsFunction(siteUpdateInfo.docextr, 'documentExtractor');
       if (siteUpdateInfo.pageres.trim() !== '') {
         validateJsFunction(siteUpdateInfo.pageres, 'pageResolver');
@@ -68,17 +69,17 @@ function MisSitios({ userId }) {
         depthLevel: parseInt(siteUpdateInfo.depthlevel, 10),
         captureFrequency: parseInt(siteUpdateInfo.captfreq, 10),
         documentExtractor: siteUpdateInfo.docextr,
-        pageResolver: siteUpdateInfo.pageres
+        pageResolver: siteUpdateInfo.pageres,
       };
 
       await updateSite(editingSite.id, datosActualizados);
 
-      // Actualizamos la lista local en memoria para reflejar cambios al instante
-      setSites(sites.map(site => 
-        site._id === editingSite.id ? { ...site, ...datosActualizados } : site
-      ));
+      setSites(
+        sites.map((site) =>
+          site._id === editingSite.id ? { ...site, ...datosActualizados } : site,
+        ),
+      );
 
-      // Cerramos el modal limpiando el estado
       setEditingSite(null);
     } catch (error) {
       setMsjError(error.message);
@@ -88,67 +89,104 @@ function MisSitios({ userId }) {
   const handleDeletingSite = (site) => {
     setDeletingSite({
       id: site._id,
-      name: site.name
-    })
+      name: site.name,
+    });
   };
 
   const finishDeletingSite = async (siteId) => {
     try {
-      // 1. Borramos en NestJS primero
       await deleteSite(siteId);
 
-      // 2. Si salió bien, actualizamos la lista local y cerramos el modal
-      setSites(sites.filter(site => site._id !== siteId));
+      const updatedSites = sites.filter((site) => site._id !== siteId);
+      setSites(updatedSites);
+
+      const newTotalPages = Math.max(1, Math.ceil(updatedSites.length / ITEMS_PER_PAGE));
+      if (currentPage > newTotalPages) {
+        setCurrentPage(newTotalPages);
+      }
+
       setDeletingSite(null);
-    // eslint-disable-next-line no-unused-vars
-    } catch (error) {
-      // 3. Si falló, mostramos el popup de error
-      setMsjError("No se pudo eliminar el sitio en el servidor.");
+    } catch {
+      setMsjError('No se pudo eliminar el sitio en el servidor.');
     }
   };
 
   if (isLoading) return <h2>Cargando tus sitios...</h2>;
+  if (sites.length === 0) return <h2>Todavía no tienes sitios registrados...</h2>;
 
-  if (sites.length == 0) return <h2>Todavía no tienes sitios registrados...</h2>;
+  const totalPages = Math.max(1, Math.ceil(sites.length / ITEMS_PER_PAGE));
+  const paginatedSites = sites.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE,
+  );
 
   return (
-    <div>
-      <h2>Mis Sitios Configurados</h2>
+    <section>
+      <div className="section-header">
+        <h2>Mis Sitios Configurados</h2>
+      </div>
 
       <div className="sites-list">
-        {sites.map((site) => (
-          <SiteCard 
-            key={site._id} 
-            site={site} 
+        {paginatedSites.map((site) => (
+          <SiteCard
+            key={site._id}
+            site={site}
             onDeleted={handleDeletingSite}
             onEdit={handleStartEdit}
           />
         ))}
       </div>
 
+      {totalPages > 1 && (
+        <div className="pagination">
+          <button
+            disabled={currentPage === 1}
+            onClick={() => setCurrentPage((p) => p - 1)}
+          >
+            Anterior
+          </button>
+          <span>
+            {currentPage} / {totalPages}
+          </span>
+          <button
+            disabled={currentPage === totalPages}
+            onClick={() => setCurrentPage((p) => p + 1)}
+          >
+            Siguiente
+          </button>
+        </div>
+      )}
+
       {/* Modal para editar un sitio */}
       <Modal isOpen={!!editingSite} onClose={() => setEditingSite(null)}>
         <h3>Modificar: {editingSite?.name}</h3>
-        
-        <ModificarSitioForm 
-          handleSubmit={handleUpdateSubmit} 
-          siteUpdateInfo={siteUpdateInfo} 
-          setSiteUpdateInfo={setSiteUpdateInfo} 
+        <ModificarSitioForm
+          handleSubmit={handleUpdateSubmit}
+          siteUpdateInfo={siteUpdateInfo}
+          setSiteUpdateInfo={setSiteUpdateInfo}
         />
       </Modal>
 
       {/* Modal para borrar un sitio */}
       <Modal isOpen={!!deletingSite?.id} onClose={() => setDeletingSite(null)}>
         <h3>¿Estás seguro de borrar el sitio {deletingSite?.name}?</h3>
-        
-        <div>
-          <button onClick={() => finishDeletingSite(deletingSite.id)}>Si</button>
-          <button onClick={() => setDeletingSite(null)}>No</button>
+        <div style={{ display: 'flex', gap: '10px', marginTop: '14px' }}>
+          <button
+            className="btn-danger"
+            onClick={() => finishDeletingSite(deletingSite.id)}
+          >
+            Sí, borrar
+          </button>
+          <button onClick={() => setDeletingSite(null)}>Cancelar</button>
         </div>
       </Modal>
 
-      <Popup message={msjError} isVisible={msjError !== ''} onClose={() => setMsjError('')} />
-    </div>
+      <Popup
+        message={msjError}
+        isVisible={msjError !== ''}
+        onClose={() => setMsjError('')}
+      />
+    </section>
   );
 }
 
