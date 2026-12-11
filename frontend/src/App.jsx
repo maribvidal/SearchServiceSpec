@@ -10,6 +10,8 @@ import MisSitios from './pages/MisSitios/MisSitios.jsx'
 import MiCuentaPage from './pages/MiCuenta/MiCuentaPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import RegistrarSitioPage from './pages/RegistrarSitio/RegistrarSitioPage.jsx'
+import CapturasPage from './pages/Capturas/CapturasPage.jsx';
+import MonitorearAccesoPage from './pages/Monitoreo/MonitorearAccesoPage.jsx';
 import { checkIfEmailIsBeingUsed, createUser } from './services/UsersService.js'
 
 function App() {
@@ -85,6 +87,8 @@ function App() {
               <Route path="/" element={<MisSitios userId={loggedUserId} />} />
               <Route path="/registrarsitio" element={<RegistrarSitioPage userId={loggedUserId} />} />
               <Route path="/micuenta" element={<MiCuentaPage userId={loggedUserId} />} />
+              <Route path="/sitios/:siteId/capturas" element={<CapturasPage />} />
+              <Route path="/sitios/:siteId/monitoreo" element={<MonitorearAccesoPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </main>
