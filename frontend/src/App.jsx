@@ -7,6 +7,7 @@ import { setupAuthInterceptor } from './services/api.js';
 
 import Navbar from './components/Navbar.jsx'
 import MisSitios from './pages/MisSitios/MisSitios.jsx'
+import MiCuentaPage from './pages/MiCuenta/MiCuentaPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import RegistrarSitioPage from './pages/RegistrarSitio/RegistrarSitioPage.jsx'
 import { checkIfEmailIsBeingUsed, createUser } from './services/UsersService.js'
@@ -83,6 +84,7 @@ function App() {
               {/* Por ahora, hacer que MisSitios sea la página inicial por defecto */}
               <Route path="/" element={<MisSitios userId={loggedUserId} />} />
               <Route path="/registrarsitio" element={<RegistrarSitioPage userId={loggedUserId} />} />
+              <Route path="/micuenta" element={<MiCuentaPage userId={loggedUserId} />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </main>

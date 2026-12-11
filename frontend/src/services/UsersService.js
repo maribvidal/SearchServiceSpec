@@ -35,3 +35,22 @@ export const createUser = async (userName, userEmail) => {
         throw error;
     }
 }
+
+export const getUserById = async (userId) => {
+    try {
+        const response = await testAPI.get(`/users/${userId}`);
+        return response.data;
+    } catch(error) {
+        console.error('Error al obtener los datos del usuario: ', error);
+        throw error;
+    }
+}
+
+export const regenerateApiKey = async (userId) => {
+    try {
+        const response = await testAPI.patch(`/users/${userId}/api-key`);
+        return response.data;
+    } catch(error) {
+        console.error('Error al regenerar el API Key: ', error);
+    }
+}

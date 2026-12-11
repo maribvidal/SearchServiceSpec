@@ -8,7 +8,7 @@ function Navbar() {
             <div className="firstsection">
                 <LinkButton location="/" buttonId="missitios" buttonText="Mis sitios" />
                 <LinkButton location="/registrarsitio" buttonId="registrarsitio" buttonText="Registrar sitio" />
-                <button id="micuenta"> Mi cuenta </button>
+                <LinkButton location="/micuenta" buttonId="micuenta" buttonText="Mi cuenta" />
             </div>
             {/* Segunda sección: Cerrar sesión */}
             <div className="secondsection">

@@ -16,7 +16,7 @@ class CreateUserDto {
     name;
     email;
     static _OPENAPI_METADATA_FACTORY() {
-        return { name: { required: true, type: () => String }, email: { required: true, type: () => String } };
+        return { name: { required: true, type: () => String }, email: { required: true, type: () => String, format: "email" } };
     }
 }
 exports.CreateUserDto = CreateUserDto;
@@ -26,7 +26,7 @@ __decorate([
     __metadata("design:type", String)
 ], CreateUserDto.prototype, "name", void 0);
 __decorate([
-    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsEmail)(),
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", String)
 ], CreateUserDto.prototype, "email", void 0);
