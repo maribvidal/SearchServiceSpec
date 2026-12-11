@@ -6,14 +6,10 @@ export declare class UsersController {
     private readonly usersService;
     private readonly sitesService;
     constructor(usersService: UsersService, sitesService: SitesService);
-    create(createUserDto: CreateUserDto): Promise<import("mongoose").Document<unknown, {}, import("./schemas/user.schema").User, {}, import("mongoose").DefaultSchemaOptions> & import("./schemas/user.schema").User & Required<{
+    isEmailBeingUsed(email: string): Promise<{
         _id: import("mongoose").Types.ObjectId;
-    }> & {
-        __v: number;
-    } & {
-        id: string;
-    }>;
-    findAll(): Promise<(import("mongoose").Document<unknown, {}, import("./schemas/user.schema").User, {}, import("mongoose").DefaultSchemaOptions> & import("./schemas/user.schema").User & Required<{
+    } | null>;
+    findOneByUserId(userId: string): Promise<(import("mongoose").Document<unknown, {}, import("../sites/schemas/site.schema").Site, {}, import("mongoose").DefaultSchemaOptions> & import("../sites/schemas/site.schema").Site & Required<{
         _id: import("mongoose").Types.ObjectId;
     }> & {
         __v: number;
@@ -27,16 +23,6 @@ export declare class UsersController {
     } & {
         id: string;
     }) | null>;
-    isEmailBeingUsed(email: string): Promise<{
-        _id: import("mongoose").Types.ObjectId;
-    } | null>;
-    findOneByUserId(userId: string): Promise<(import("mongoose").Document<unknown, {}, import("../sites/schemas/site.schema").Site, {}, import("mongoose").DefaultSchemaOptions> & import("../sites/schemas/site.schema").Site & Required<{
-        _id: import("mongoose").Types.ObjectId;
-    }> & {
-        __v: number;
-    } & {
-        id: string;
-    })[]>;
     update(id: string, updateUserDto: UpdateUserDto): Promise<(import("mongoose").Document<unknown, {}, import("./schemas/user.schema").User, {}, import("mongoose").DefaultSchemaOptions> & import("./schemas/user.schema").User & Required<{
         _id: import("mongoose").Types.ObjectId;
     }> & {
@@ -51,4 +37,18 @@ export declare class UsersController {
     } & {
         id: string;
     }) | null>;
+    create(createUserDto: CreateUserDto): Promise<import("mongoose").Document<unknown, {}, import("./schemas/user.schema").User, {}, import("mongoose").DefaultSchemaOptions> & import("./schemas/user.schema").User & Required<{
+        _id: import("mongoose").Types.ObjectId;
+    }> & {
+        __v: number;
+    } & {
+        id: string;
+    }>;
+    findAll(): Promise<(import("mongoose").Document<unknown, {}, import("./schemas/user.schema").User, {}, import("mongoose").DefaultSchemaOptions> & import("./schemas/user.schema").User & Required<{
+        _id: import("mongoose").Types.ObjectId;
+    }> & {
+        __v: number;
+    } & {
+        id: string;
+    })[]>;
 }

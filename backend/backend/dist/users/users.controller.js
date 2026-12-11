@@ -27,20 +27,14 @@ let UsersController = class UsersController {
         this.usersService = usersService;
         this.sitesService = sitesService;
     }
-    create(createUserDto) {
-        return this.usersService.create(createUserDto);
-    }
-    findAll() {
-        return this.usersService.findAll();
-    }
-    findOne(id) {
-        return this.usersService.findOne(id);
-    }
     isEmailBeingUsed(email) {
         return this.usersService.isEmailBeingUsed(email);
     }
     findOneByUserId(userId) {
         return this.sitesService.findByUserId(userId);
+    }
+    findOne(id) {
+        return this.usersService.findOne(id);
     }
     update(id, updateUserDto) {
         return this.usersService.update(id, updateUserDto);
@@ -48,34 +42,14 @@ let UsersController = class UsersController {
     remove(id) {
         return this.usersService.remove(id);
     }
+    create(createUserDto) {
+        return this.usersService.create(createUserDto);
+    }
+    findAll() {
+        return this.usersService.findAll();
+    }
 };
 exports.UsersController = UsersController;
-__decorate([
-    (0, common_1.Post)(),
-    (0, swagger_1.ApiOperation)({ summary: 'Crear un nuevo usuario.' }),
-    openapi.ApiResponse({ status: 201, type: Object }),
-    __param(0, (0, common_1.Body)()),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [create_user_dto_1.CreateUserDto]),
-    __metadata("design:returntype", void 0)
-], UsersController.prototype, "create", null);
-__decorate([
-    (0, common_1.Get)(),
-    (0, swagger_1.ApiOperation)({ summary: 'Obtener todos los usuarios creados.' }),
-    openapi.ApiResponse({ status: 200, type: [Object] }),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
-    __metadata("design:returntype", void 0)
-], UsersController.prototype, "findAll", null);
-__decorate([
-    (0, common_1.Get)(':id'),
-    (0, swagger_1.ApiOperation)({ summary: 'Obtener un usuario específico por su id.' }),
-    openapi.ApiResponse({ status: 200, type: Object }),
-    __param(0, (0, common_1.Param)('id')),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
-    __metadata("design:returntype", void 0)
-], UsersController.prototype, "findOne", null);
 __decorate([
     (0, common_1.Get)('/emails/:email'),
     (0, swagger_1.ApiOperation)({ summary: 'Revisar si un correo está registrado.' }),
@@ -95,6 +69,15 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], UsersController.prototype, "findOneByUserId", null);
 __decorate([
+    (0, common_1.Get)(':id'),
+    (0, swagger_1.ApiOperation)({ summary: 'Obtener un usuario específico por su id.' }),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Param)('id')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], UsersController.prototype, "findOne", null);
+__decorate([
     (0, common_1.Patch)(':id'),
     (0, swagger_1.ApiOperation)({ summary: 'Modificar la información de un usuario específico por medio de su id.' }),
     openapi.ApiResponse({ status: 200, type: Object }),
@@ -113,6 +96,23 @@ __decorate([
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", void 0)
 ], UsersController.prototype, "remove", null);
+__decorate([
+    (0, common_1.Post)(),
+    (0, swagger_1.ApiOperation)({ summary: 'Crear un nuevo usuario.' }),
+    openapi.ApiResponse({ status: 201, type: Object }),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [create_user_dto_1.CreateUserDto]),
+    __metadata("design:returntype", void 0)
+], UsersController.prototype, "create", null);
+__decorate([
+    (0, common_1.Get)(),
+    (0, swagger_1.ApiOperation)({ summary: 'Obtener todos los usuarios creados.' }),
+    openapi.ApiResponse({ status: 200, type: [Object] }),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], UsersController.prototype, "findAll", null);
 exports.UsersController = UsersController = __decorate([
     (0, common_1.Controller)('users'),
     __metadata("design:paramtypes", [users_service_1.UsersService,

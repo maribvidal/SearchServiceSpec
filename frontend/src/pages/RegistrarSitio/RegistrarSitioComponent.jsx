@@ -46,7 +46,7 @@ function RegistrarSitioComponent({ userId }) {
             console.log(' > Se pudo crear la página con éxito: ', data)
             navigate('/');
         } catch ({ name, message }) {
-            alert(` > Hubo un error de tipo ${name} crear el sitio: \n${message}`)
+            alert(` > Hubo un error de tipo ${name} al crear el sitio: \n${message}`)
         }
     }
 
