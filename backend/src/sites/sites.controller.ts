@@ -2,7 +2,7 @@ import { Controller, Req, Get, Post, Body, Patch, Param, Delete, UseGuards } fro
 import { SitesService } from './sites.service';
 import { CreateSiteDto } from './dto/create-site.dto';
 import { UpdateSiteDto } from './dto/update-site.dto';
-import { ApiOperation } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { Auth0Guard } from '../auth/auth0.guard';
 
 @Controller('sites')
@@ -12,6 +12,7 @@ export class SitesController {
   @Post()
   @ApiOperation({ summary: 'Crear un nuevo sitio.' })
   @UseGuards(Auth0Guard)
+  @ApiBearerAuth()
   create(@Body() createSiteDto: CreateSiteDto) {
     return this.sitesService.create(createSiteDto);
   }
@@ -31,6 +32,7 @@ export class SitesController {
   @Patch(':id')
   @ApiOperation({ summary: 'Modificar la información de un sitio específico por medio de su id. (No se pueden modificar los siguientes campos: name, url, userId)'})
   @UseGuards(Auth0Guard)
+  @ApiBearerAuth()
   update(@Param('id') id: string, @Body() updateSiteDto: UpdateSiteDto, @Req() req: any) {
     return this.sitesService.update(id, updateSiteDto, req.user.sub);
   }
@@ -38,6 +40,7 @@ export class SitesController {
   @Delete(':id')
   @ApiOperation({ summary: 'Eliminar un sitio específico por medio de su id.' })
   @UseGuards(Auth0Guard)
+  @ApiBearerAuth()
   remove(@Param('id') id: string, @Req() req: any) {
     return this.sitesService.remove(id, req.user.sub);
   }

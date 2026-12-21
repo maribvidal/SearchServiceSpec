@@ -3,7 +3,7 @@ import { UsersService } from './users.service';
 import { SitesService } from '../sites/sites.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
-import { ApiOperation } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { Auth0Guard } from '../auth/auth0.guard';
 
 @Controller('users')
@@ -17,6 +17,7 @@ export class UsersController {
   @Get('/emails/:email')
   @ApiOperation({ summary: 'Revisar si un correo está registrado.' })
   @UseGuards(Auth0Guard)
+  @ApiBearerAuth()
   isEmailBeingUsed(@Param('email') email: string, @Req() req: any) {
     return this.usersService.isEmailBeingUsed(email, req.user.sub);
   }
@@ -30,6 +31,7 @@ export class UsersController {
   @Patch(':id/api-key')
   @ApiOperation({ summary: 'Generar o renovar el API Key de un usuario.' })
   @UseGuards(Auth0Guard)
+  @ApiBearerAuth()
   regenerateApiKey(@Param('id') id: string, @Req() req: any) {
     return this.usersService.regenerateApiKey(id, req.user.sub);
   }
@@ -37,6 +39,7 @@ export class UsersController {
   @Get(':id')
   @ApiOperation({ summary: 'Obtener un usuario específico por su id.' })
   @UseGuards(Auth0Guard)
+  @ApiBearerAuth()
   findOne(@Param('id') id: string, @Req() req: any) {
     return this.usersService.findOne(id, req.user.sub);
   }
@@ -44,6 +47,7 @@ export class UsersController {
   @Patch(':id')
   @ApiOperation({ summary: 'Modificar la información de un usuario específico por medio de su id.'})
   @UseGuards(Auth0Guard)
+  @ApiBearerAuth()
   update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto, @Req() req: any) {
     return this.usersService.update(id, updateUserDto, req.user.sub);
   }
@@ -51,6 +55,7 @@ export class UsersController {
   @Delete(':id')
   @ApiOperation({ summary: 'Eliminar un usuario específico por medio de su id.' })
   @UseGuards(Auth0Guard)
+  @ApiBearerAuth()
   remove(@Param('id') id: string, @Req() req: any) {
     return this.usersService.remove(id, req.user.sub);
   }
@@ -58,6 +63,7 @@ export class UsersController {
   @Post()
   @ApiOperation({ summary: 'Crear un nuevo usuario.' })
   @UseGuards(Auth0Guard)
+  @ApiBearerAuth()
   create(@Body() createUserDto: CreateUserDto, @Req() req: any) {
     return this.usersService.create(createUserDto, req.user.sub);
   }
