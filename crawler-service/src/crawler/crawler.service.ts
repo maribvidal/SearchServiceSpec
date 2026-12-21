@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { Model } from 'mongoose';
@@ -9,7 +9,7 @@ import { CrawledDocument } from '../schemas/crawled-document.schema';
 import { runDocumentExtractor, runPageResolver } from './sandbox.helper';
 
 @Injectable()
-export class CrawlerService {
+export class CrawlerService implements OnModuleInit {
   private readonly logger = new Logger(CrawlerService.name);
   private isTickRunning = false;
 
@@ -77,7 +77,7 @@ export class CrawlerService {
 
         try {
           const res = await axios.get<string>(current.url, {
-            timeout: 10000,
+            timeout: 25000,
             responseType: 'text',
             headers: {
               'User-Agent': 'SearchServiceSpecCrawler/1.0',
@@ -187,5 +187,11 @@ export class CrawlerService {
 
     collect(item);
     return parts.join(' ');
+  }
+
+  async onModuleInit() {
+    await this.siteModel
+      .updateMany({ crawlStatus: 'running' }, { crawlStatus: 'idle' })
+      .exec();
   }
 }

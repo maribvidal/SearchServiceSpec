@@ -12,6 +12,7 @@ async function bootstrap() {
         .setDescription('La descripción para la API de SearchServiceSpec')
         .setVersion('1.0')
         .addTag('model')
+        .addBearerAuth()
         .build();
     const document = swagger_2.SwaggerModule.createDocument(app, config);
     swagger_2.SwaggerModule.setup('api', app, document);
