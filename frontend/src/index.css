@@ -281,9 +281,14 @@ button:disabled {
 /* Layout de 2 columnas para Capturas */
 .capturas-layout {
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 260px minmax(0, 1fr);
   gap: 20px;
   align-items: start;
+}
+
+/* Evita que el contenido interno (como <pre>) expanda la columna más allá del contenedor */
+.capturas-layout > * {
+  min-width: 0;
 }
 
 @media (max-width: 768px) {
@@ -296,6 +301,24 @@ button:disabled {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.code-viewer {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 16px;
+  border-radius: 6px;
+  width: 100%;
+  max-width: 100%;
+  max-height: 520px;
+  overflow: auto;
+  box-sizing: border-box;
+  font-family: 'Cascadia Code', Consolas, Monaco, monospace;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin: 0;
 }
 
 .snapshot-btn {
@@ -309,19 +332,6 @@ button:disabled {
   border-color: var(--primary);
   color: var(--primary);
   font-weight: 600;
-}
-
-.code-viewer {
-  background: #0f172a;
-  color: #e2e8f0;
-  padding: 16px;
-  border-radius: 6px;
-  max-height: 520px;
-  overflow: auto;
-  font-family: 'Cascadia Code', Consolas, Monaco, monospace;
-  font-size: 0.85rem;
-  line-height: 1.5;
-  margin: 0;
 }
 
 /* Paginación */
