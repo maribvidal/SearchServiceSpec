@@ -64,7 +64,7 @@ function PlaygroundPage({ userId }) {
       const msg =
         err.response?.data?.message ||
         err.message ||
-        'No se pudo conectar con search-service (puerto 3002).';
+        'No se pudo conectar con search-service.';
       setError(Array.isArray(msg) ? msg.join(' ') : msg);
     } finally {
       setIsSearching(false);

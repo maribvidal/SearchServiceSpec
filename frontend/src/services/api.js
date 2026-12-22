@@ -1,7 +1,6 @@
 import axios from "axios";
 
-// eslint-disable-next-line no-unused-vars
-const BACKEND_URL = 'http://localhost:3000';
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL
 
 export const testAPI = axios.create({
     baseURL: BACKEND_URL,

@@ -3,6 +3,8 @@ import { getUserById, regenerateApiKey } from '../../services/UsersService.js';
 import Modal from '../../components/Modal.jsx';
 import Popup from '../../components/Popup.jsx';
 
+const SEARCH_SERVICE_URL = import.meta.env.VITE_SEARCH_SERVICE_URL
+
 function MiCuentaPage({ userId }) {
   const [userData, setUserData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -108,7 +110,7 @@ function MiCuentaPage({ userId }) {
         <div style={{ marginTop: '22px' }}>
           <h4 style={{ margin: '0 0 8px' }}>Ejemplo de uso</h4>
           <pre className="code-viewer">
-            {`GET http://localhost:3002/search?q=palabra1+palabra2\nAuthorization: ${userData.apiKey || '<TU_API_KEY>'}`}
+            {`GET ${SEARCH_SERVICE_URL}/search?q=palabra1+palabra2\nAuthorization: ${userData.apiKey || '<TU_API_KEY>'}`}
           </pre>
         </div>
       </div>

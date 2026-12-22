@@ -1,5 +1,7 @@
 import { Globe, Code2, Search, ArrowRight, Terminal, ShieldCheck, Zap } from 'lucide-react';
 
+const SEARCH_SERVICE_URL = import.meta.env.VITE_SEARCH_SERVICE_URL
+
 function LandingPage({ onLogin, onSignup }) {
   return (
     <div className="landing-wrapper">
@@ -79,7 +81,7 @@ function LandingPage({ onLogin, onSignup }) {
           </div>
         </div>
         <pre className="code-viewer">{`curl -H "Authorization: Bearer <TU_API_KEY>" \\
-  "http://localhost:3002/search?q=inteligencia+artificial"
+  "${SEARCH_SERVICE_URL}/search?q=inteligencia+artificial"
 
 // Respuesta (200 OK)
 [
