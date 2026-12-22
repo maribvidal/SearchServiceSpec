@@ -31,15 +31,9 @@ export class UsersService {
     return currentUser;
   }
 
-  async isEmailBeingUsed(email: string, auth0Id: string) {
-    const user = await this.userModel.findOne({ email }).exec();
+  async findMe(auth0Id: string) {
+    const user = await this.userModel.findOne({ auth0Id }).exec();
     if (!user) return null;
-
-    // Si el usuario ya existía de pruebas anteriores sin auth0Id, lo vinculamos ahora
-    if (!user.auth0Id) {
-      user.auth0Id = auth0Id;
-      await user.save();
-    }
 
     return { _id: user._id };
   }

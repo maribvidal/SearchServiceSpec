@@ -13,13 +13,12 @@ export class UsersController {
     private readonly sitesService: SitesService
   ) {}
 
-  // No sé si este endpoint sea RESTful, consultarle a los profesores luego.
-  @Get('/emails/:email')
-  @ApiOperation({ summary: 'Revisar si un correo está registrado.' })
-  @UseGuards(Auth0Guard)
+  @Get('me')
   @ApiBearerAuth()
-  isEmailBeingUsed(@Param('email') email: string, @Req() req: any) {
-    return this.usersService.isEmailBeingUsed(email, req.user.sub);
+  @UseGuards(Auth0Guard)
+  @ApiOperation({ summary: 'Obtener el usuario autenticado actual.' })
+  getMe(@Req() req: any) {
+    return this.usersService.findMe(req.user.sub);
   }
 
   @Get(':userId/sites')

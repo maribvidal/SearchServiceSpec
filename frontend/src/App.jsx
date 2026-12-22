@@ -12,7 +12,7 @@ import NotFoundPage from './pages/NotFoundPage.jsx'
 import RegistrarSitioPage from './pages/RegistrarSitio/RegistrarSitioPage.jsx'
 import CapturasPage from './pages/Capturas/CapturasPage.jsx';
 import MonitorearAccesoPage from './pages/Monitoreo/MonitorearAccesoPage.jsx';
-import { checkIfEmailIsBeingUsed, createUser } from './services/UsersService.js'
+import { getCurrentUser, createUser } from './services/UsersService.js'
 
 function App() {
   const [loggedUserId, setLoggedUserId] = useState('')
@@ -36,33 +36,24 @@ function App() {
 
   {/* Prestarle atención a la variable isAuthenticated */}
   useEffect(() => {
-      async function checkEmail() {
-        if (!user?.email) return;
+    async function syncUser() {
+      if (!isAuthenticated || !user?.email) return;
 
-        // Revisar si existe el usuario
-        if (user) {
-          try {
-            
-            // Si el usuario se autenticó...
-            if (isAuthenticated) {
-              // Fijarse si es la primera vez que el usuario inicia sesión
-              // en la página o no.
-              const doesUserExist = await checkIfEmailIsBeingUsed(user.email);
-              
-              if (doesUserExist?._id) {
-                setLoggedUserId((doesUserExist._id));
-              } else {
-                const createdUser = await createUser(user.name, user.email);
-                setLoggedUserId(createdUser._id);
-              }
-            }
-          } catch (error) {
-            console.log(error)
-          }
+      try {
+        const existingUser = await getCurrentUser();
+
+        if (existingUser?._id) {
+          setLoggedUserId(existingUser._id);
+        } else {
+          const createdUser = await createUser(user.name, user.email);
+          setLoggedUserId(createdUser._id);
         }
+      } catch (error) {
+        console.log(error);
       }
-      checkEmail()
-  }, [isAuthenticated, user])
+    }
+    syncUser();
+  }, [isAuthenticated, user]);
 
   if (isLoading) return "Cargando...";
 

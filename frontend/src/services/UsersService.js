@@ -11,16 +11,15 @@ export const getSitesByUser = async (userId) => {
     }
 }
 
-export const checkIfEmailIsBeingUsed = async (anEmail) => {
+export const getCurrentUser = async () => {
     try {
-        const response = await testAPI.get(`/users/emails/${anEmail}`);
+        const response = await testAPI.get('/users/me');
         return response.data;
-
     } catch (error) {
-        console.error('Error al comprobar si el correo se encuentra registrado:', error);
+        console.error('Error al obtener el usuario autenticado:', error);
         throw error;
     }
-}
+};
 
 export const createUser = async (userName, userEmail) => {
     try {
