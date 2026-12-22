@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { getSiteById } from '../../services/SitesService.js';
 import { getSnapshotsBySite } from '../../services/SnapshotsService.js';
+import { formatArgDate } from '../../utils/dateFormat.js';
 import LinkButton from '../../components/LinkButton.jsx';
 
 function MonitorearAccesoPage() {
@@ -54,7 +55,7 @@ function MonitorearAccesoPage() {
         <p style={{ margin: 0 }}>
           <strong>Última captura:</strong>{' '}
           {site?.lastCrawledAt
-            ? new Date(site.lastCrawledAt).toLocaleString('es-AR')
+            ? formatArgDate(site.lastCrawledAt)
             : 'Nunca'}
         </p>
       </div>
@@ -78,10 +79,10 @@ function MonitorearAccesoPage() {
           <tbody>
             {snapshots.map((snap) => (
               <tr key={snap._id}>
-                <td>{new Date(snap.startedAt).toLocaleString('es-AR')}</td>
+                <td>{formatArgDate(snap.startedAt)}</td>
                 <td>
                   {snap.finishedAt
-                    ? new Date(snap.finishedAt).toLocaleString('es-AR')
+                    ? formatArgDate(snap.finishedAt)
                     : 'En curso'}
                 </td>
                 <td>

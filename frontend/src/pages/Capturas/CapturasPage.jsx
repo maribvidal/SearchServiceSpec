@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { Check, Code2, Copy, ExternalLink, LayoutGrid } from 'lucide-react';
 import { getSiteById } from '../../services/SitesService.js';
 import { getDocumentsBySnapshot, getSnapshotsBySite } from '../../services/SnapshotsService.js';
+import { formatArgDate } from '../../utils/dateFormat.js';
 import LinkButton from '../../components/LinkButton.jsx';
 
 const STANDARD_KEYS = new Set(['name', 'title', 'url', 'description']);
@@ -89,7 +90,7 @@ function CapturasPage() {
                 onClick={() => setSelectedSnapshotId(snap._id)}
                 className={`snapshot-btn ${snap._id === selectedSnapshotId ? 'active' : ''}`}
               >
-                <div>{new Date(snap.startedAt).toLocaleString('es-AR')}</div>
+                <div>{formatArgDate(snap.startedAt)}</div>
                 <div
                   style={{
                     marginTop: '4px',
