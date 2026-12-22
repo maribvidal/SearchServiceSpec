@@ -70,7 +70,7 @@ function App() {
           <main>
             <Routes>
               <Route path="/" element={<MisSitios userId={loggedUserId} />} />
-              <Route path="/registrarsitio" element={<RegistrarSitioPage userId={loggedUserId} />} />
+              <Route path="/registrarsitio" element={<RegistrarSitioPage/>} />
               <Route path="/micuenta" element={<MiCuentaPage userId={loggedUserId} />} />
               <Route path="/sitios/:siteId/capturas" element={<CapturasPage />} />
               <Route path="/sitios/:siteId/monitoreo" element={<MonitorearAccesoPage />} />

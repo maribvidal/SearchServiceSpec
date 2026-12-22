@@ -1,6 +1,6 @@
 import { testAPI } from './api.js'
 
-export const createSite = async (siteData, userId) => {
+export const createSite = async (siteData) => {
     try {
         // Intentar hacer la petición al endpoint
         const response = await testAPI.post('/sites/', {
@@ -10,7 +10,6 @@ export const createSite = async (siteData, userId) => {
             captureFrequency: parseInt(siteData.captfreq, 10),
             documentExtractor: siteData.docextr,
             pageResolver: siteData.pageres,
-            userId: userId
         })
         return response.data;
     } catch (error) {

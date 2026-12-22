@@ -1,11 +1,10 @@
-import { ForbiddenException, Injectable } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { isValidObjectId, Model } from 'mongoose';
 import { CreateUserDto } from './dto/create-user.dto';
 import { User } from './schemas/user.schema';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { randomUUID } from 'crypto';
-import { NotFoundException } from '@nestjs/common';
 
 @Injectable()
 export class UsersService {
@@ -19,6 +18,10 @@ export class UsersService {
   }
 
   async verifySelf(targetUserId: string, auth0Id: string): Promise<User> {
+    if (!isValidObjectId(targetUserId)) {
+      throw new BadRequestException(`El id "${targetUserId}" no es un ObjectId válido.`);
+    }
+
     const currentUser = await this.userModel.findOne({ auth0Id }).exec();
     if (!currentUser) {
       throw new ForbiddenException('Usuario no registrado.');
@@ -39,7 +42,7 @@ export class UsersService {
   }
 
   findAll() {
-    return this.userModel.find().exec();
+    return this.userModel.find().select('-apiKey -auth0Id').exec();
   }
 
   async findOne(id: string, auth0Id: string) {

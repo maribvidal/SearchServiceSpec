@@ -13,22 +13,26 @@ export class SitesService {
     @InjectModel(User.name) private userModel: Model<User>,
   ) {}
 
+  private async getCurrentUser(auth0Id: string): Promise<User> {
+    const user = await this.userModel.findOne({ auth0Id }).exec();
+    if (!user) {
+      throw new ForbiddenException('Usuario no registrado en la base de datos.');
+    }
+    return user;
+  }
+
   private async verifyOwnership(siteId: string, auth0Id: string): Promise<Site> {
     if (!isValidObjectId(siteId)) {
       throw new BadRequestException(`El id "${siteId}" no es un ObjectId válido.`);
     }
 
-    const user = await this.userModel.findOne({ auth0Id }).exec();
-    if (!user) {
-      throw new ForbiddenException('Usuario no registrado en la base de datos.');
-    }
+    const user = await this.getCurrentUser(auth0Id);
 
     const site = await this.siteModel.findById(siteId).exec();
     if (!site) {
       throw new NotFoundException(`No se encontró el sitio con id ${siteId}`);
     }
 
-    // Corroborar que el userId del Site coincida con el del usuario actual
     if (site.userId.toString() !== user._id.toString()) {
       throw new ForbiddenException('No tenés permiso para acceder o modificar este sitio.');
     }
@@ -36,30 +40,26 @@ export class SitesService {
     return site;
   }
 
-  create(createSiteDto: CreateSiteDto) {
-    const createdSite = new this.siteModel(createSiteDto);
-    return createdSite.save()
+  async create(createSiteDto: CreateSiteDto, auth0Id: string) {
+    const user = await this.getCurrentUser(auth0Id);
+    const createdSite = new this.siteModel({
+      ...createSiteDto,
+      userId: user._id.toString(),
+    });
+    return createdSite.save();
   }
 
-  findAll() {
-    return this.siteModel.find().exec();
+  async findAllByAuth0Id(auth0Id: string) {
+    const user = await this.getCurrentUser(auth0Id);
+    return this.siteModel.find({ userId: user._id.toString() }).exec();
   }
 
-  async findOne(id: string) {
-    if (!isValidObjectId(id)) {
-      throw new BadRequestException(`El id "${id}" no es un ObjectId válido.`);
-    }
-
-    const site = await this.siteModel.findById(id).exec();
-    if (!site) {
-      throw new NotFoundException(`No se encontró el sitio con id ${id}`);
-    }
-
-    return site;
+  findOne(id: string, auth0Id: string) {
+    return this.verifyOwnership(id, auth0Id);
   }
 
   findByUserId(userId: string) {
-    return this.siteModel.find({'userId': userId }).exec();
+    return this.siteModel.find({ userId }).exec();
   }
 
   async update(id: string, updateSiteDto: UpdateSiteDto, auth0Id: string) {

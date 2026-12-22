@@ -24,8 +24,4 @@ export class CreateSiteDto {
   @IsOptional()
   @IsString()
   pageResolver?: string;
-
-  @IsString()
-  @IsNotEmpty()
-  userId: string; // Luego lo obtendremos directo del JWT
 }

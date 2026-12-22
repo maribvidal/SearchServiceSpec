@@ -5,7 +5,7 @@ import { validateJsFunction } from '../../utils/validators.js';
 
 import RegistrarSitioForm from './RegistrarSitioForm';
 
-function RegistrarSitioComponent({ userId }) {
+function RegistrarSitioComponent() {
     // Declarar un estado por cada input solicitado
     const [siteCreateInfo, setSiteCreateInfo] = useState({
         url: '',
@@ -42,7 +42,7 @@ function RegistrarSitioComponent({ userId }) {
 
             console.log("Datos listos para enviar a Nest.js:", siteData);
 
-            const data = await createSite(siteData, userId)
+            const data = await createSite(siteData)
             console.log(' > Se pudo crear la página con éxito: ', data)
             navigate('/');
         } catch ({ name, message }) {
