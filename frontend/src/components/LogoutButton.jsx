@@ -1,4 +1,5 @@
 import { useAuth0 } from "@auth0/auth0-react";
+import { LogOut } from "lucide-react";
 
 function LogoutButton() {
     const { logout: auth0Logout } = useAuth0();
@@ -6,7 +7,7 @@ function LogoutButton() {
         auth0Logout({ logoutParams: { returnTo: window.location.origin } });
 
     return (
-        <button onClick={logout}>Cerrar sesión</button>
+        <button onClick={logout}>Cerrar sesión <LogOut size={16} /></button>
     )
 }
 

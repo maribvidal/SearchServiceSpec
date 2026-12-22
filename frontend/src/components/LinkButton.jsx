@@ -1,11 +1,14 @@
 import { NavLink } from 'react-router-dom';
 
-function LinkButton({ location, buttonId, buttonText, className = '' }) {
+function LinkButton({ location, buttonId, buttonText, icon: Icon, className = '' }) {
   return (
-    <NavLink to={location} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-      <button id={buttonId} className={className} type="button">
-        {buttonText}
-      </button>
+    <NavLink
+      to={location}
+      id={buttonId}
+      className={({ isActive }) => `nav-link ${isActive ? 'active' : ''} ${className}`.trim()}
+    >
+      {Icon && <Icon size={16} />}
+      <span>{buttonText}</span>
     </NavLink>
   );
 }

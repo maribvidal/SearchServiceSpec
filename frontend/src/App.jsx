@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Routes, Route } from 'react-router-dom'
 import { useAuth0 } from "@auth0/auth0-react";
 import { setupAuthInterceptor } from './services/api.js';
+import { Search } from 'lucide-react';
 
 import Navbar from './components/Navbar.jsx'
 import MisSitios from './pages/MisSitios/MisSitios.jsx'
@@ -13,6 +14,7 @@ import RegistrarSitioPage from './pages/RegistrarSitio/RegistrarSitioPage.jsx'
 import CapturasPage from './pages/Capturas/CapturasPage.jsx';
 import MonitorearAccesoPage from './pages/Monitoreo/MonitorearAccesoPage.jsx';
 import { getCurrentUser, createUser } from './services/UsersService.js'
+import LandingPage from './components/LandingPage.jsx';
 
 function App() {
   const [loggedUserId, setLoggedUserId] = useState('')
@@ -60,7 +62,11 @@ function App() {
   return (
     <div className="app-container">
       <header className="app-header">
-        <h1>Search Service Spec</h1>
+        <h1 className="brand-title">
+          <Search size={22} color="#3b82f6" />
+          Search Service Spec
+          <span className="brand-badge">Dev</span>
+        </h1>
       </header>
 
       {isAuthenticated ? (
@@ -88,6 +94,7 @@ function App() {
             <button className="btn-primary" onClick={login}>Iniciar sesión</button>
             <button onClick={signup}>Registrar cuenta</button>
           </div>
+          <LandingPage onLogin={login} onSignup={signup} />
         </div>
       )}
     </div>
