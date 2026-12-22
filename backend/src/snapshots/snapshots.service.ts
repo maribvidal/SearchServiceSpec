@@ -1,6 +1,6 @@
-import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { isValidObjectId, Model } from 'mongoose';
 import { Snapshot } from './schemas/snapshot.schema';
 import { CrawledDocument } from './schemas/crawled-document.schema';
 import { Site } from '../sites/schemas/site.schema';
@@ -24,12 +24,16 @@ export class SnapshotsService {
   }
 
   async findSnapshotsBySite(siteId: string, auth0Id: string) {
-    const user = await this.getCurrentUser(auth0Id);
-
+    if (!isValidObjectId(siteId)) {
+      throw new BadRequestException(`El id "${siteId}" no es un ObjectId válido.`);
+    }
+    
     const site = await this.siteModel.findById(siteId).exec();
     if (!site) {
       throw new NotFoundException(`No se encontró el sitio con id ${siteId}`);
     }
+
+    const user = await this.getCurrentUser(auth0Id);
 
     if (site.userId.toString() !== user._id.toString()) {
       throw new ForbiddenException('No tenés permiso para ver las capturas de este sitio.');
@@ -42,12 +46,16 @@ export class SnapshotsService {
   }
 
   async findDocumentsBySnapshot(snapshotId: string, auth0Id: string) {
-    const user = await this.getCurrentUser(auth0Id);
+   if (!isValidObjectId(snapshotId)) {
+      throw new BadRequestException(`El id "${snapshotId}" no es un ObjectId válido.`);
+    }
 
     const snapshot = await this.snapshotModel.findById(snapshotId).exec();
     if (!snapshot) {
       throw new NotFoundException(`No se encontró la captura con id ${snapshotId}`);
     }
+
+    const user = await this.getCurrentUser(auth0Id);
 
     if (snapshot.userId.toString() !== user._id.toString()) {
       throw new ForbiddenException('No tenés permiso para ver los documentos de esta captura.');

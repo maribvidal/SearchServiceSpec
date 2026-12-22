@@ -1,6 +1,6 @@
-import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { isValidObjectId, Model } from 'mongoose';
 import { Site } from './schemas/site.schema';
 import { User } from '../users/schemas/user.schema';
 import { UpdateSiteDto } from './dto/update-site.dto';
@@ -14,6 +14,10 @@ export class SitesService {
   ) {}
 
   private async verifyOwnership(siteId: string, auth0Id: string): Promise<Site> {
+    if (!isValidObjectId(siteId)) {
+      throw new BadRequestException(`El id "${siteId}" no es un ObjectId válido.`);
+    }
+
     const user = await this.userModel.findOne({ auth0Id }).exec();
     if (!user) {
       throw new ForbiddenException('Usuario no registrado en la base de datos.');
@@ -41,8 +45,17 @@ export class SitesService {
     return this.siteModel.find().exec();
   }
 
-  findOne(id: string) {
-    return this.siteModel.findById(id).exec();
+  async findOne(id: string) {
+    if (!isValidObjectId(id)) {
+      throw new BadRequestException(`El id "${id}" no es un ObjectId válido.`);
+    }
+
+    const site = await this.siteModel.findById(id).exec();
+    if (!site) {
+      throw new NotFoundException(`No se encontró el sitio con id ${id}`);
+    }
+
+    return site;
   }
 
   findByUserId(userId: string) {
