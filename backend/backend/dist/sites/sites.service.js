@@ -25,11 +25,18 @@ let SitesService = class SitesService {
         this.siteModel = siteModel;
         this.userModel = userModel;
     }
-    async verifyOwnership(siteId, auth0Id) {
+    async getCurrentUser(auth0Id) {
         const user = await this.userModel.findOne({ auth0Id }).exec();
         if (!user) {
             throw new common_1.ForbiddenException('Usuario no registrado en la base de datos.');
         }
+        return user;
+    }
+    async verifyOwnership(siteId, auth0Id) {
+        if (!(0, mongoose_2.isValidObjectId)(siteId)) {
+            throw new common_1.BadRequestException(`El id "${siteId}" no es un ObjectId válido.`);
+        }
+        const user = await this.getCurrentUser(auth0Id);
         const site = await this.siteModel.findById(siteId).exec();
         if (!site) {
             throw new common_1.NotFoundException(`No se encontró el sitio con id ${siteId}`);
@@ -39,18 +46,23 @@ let SitesService = class SitesService {
         }
         return site;
     }
-    create(createSiteDto) {
-        const createdSite = new this.siteModel(createSiteDto);
+    async create(createSiteDto, auth0Id) {
+        const user = await this.getCurrentUser(auth0Id);
+        const createdSite = new this.siteModel({
+            ...createSiteDto,
+            userId: user._id.toString(),
+        });
         return createdSite.save();
     }
-    findAll() {
-        return this.siteModel.find().exec();
+    async findAllByAuth0Id(auth0Id) {
+        const user = await this.getCurrentUser(auth0Id);
+        return this.siteModel.find({ userId: user._id.toString() }).exec();
     }
-    findOne(id) {
-        return this.siteModel.findById(id).exec();
+    findOne(id, auth0Id) {
+        return this.verifyOwnership(id, auth0Id);
     }
     findByUserId(userId) {
-        return this.siteModel.find({ 'userId': userId }).exec();
+        return this.siteModel.find({ userId }).exec();
     }
     async update(id, updateSiteDto, auth0Id) {
         await this.verifyOwnership(id, auth0Id);

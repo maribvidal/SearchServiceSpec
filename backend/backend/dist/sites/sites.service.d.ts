@@ -7,28 +7,23 @@ export declare class SitesService {
     private siteModel;
     private userModel;
     constructor(siteModel: Model<Site>, userModel: Model<User>);
+    private getCurrentUser;
     private verifyOwnership;
-    create(createSiteDto: CreateSiteDto): Promise<import("mongoose").Document<unknown, {}, Site, {}, import("mongoose").DefaultSchemaOptions> & Site & Required<{
+    create(createSiteDto: CreateSiteDto, auth0Id: string): Promise<import("mongoose").Document<unknown, {}, Site, {}, import("mongoose").DefaultSchemaOptions> & Site & Required<{
         _id: import("mongoose").Types.ObjectId;
     }> & {
         __v: number;
     } & {
         id: string;
     }>;
-    findAll(): Promise<(import("mongoose").Document<unknown, {}, Site, {}, import("mongoose").DefaultSchemaOptions> & Site & Required<{
+    findAllByAuth0Id(auth0Id: string): Promise<(import("mongoose").Document<unknown, {}, Site, {}, import("mongoose").DefaultSchemaOptions> & Site & Required<{
         _id: import("mongoose").Types.ObjectId;
     }> & {
         __v: number;
     } & {
         id: string;
     })[]>;
-    findOne(id: string): Promise<(import("mongoose").Document<unknown, {}, Site, {}, import("mongoose").DefaultSchemaOptions> & Site & Required<{
-        _id: import("mongoose").Types.ObjectId;
-    }> & {
-        __v: number;
-    } & {
-        id: string;
-    }) | null>;
+    findOne(id: string, auth0Id: string): Promise<Site>;
     findByUserId(userId: string): Promise<(import("mongoose").Document<unknown, {}, Site, {}, import("mongoose").DefaultSchemaOptions> & Site & Required<{
         _id: import("mongoose").Types.ObjectId;
     }> & {

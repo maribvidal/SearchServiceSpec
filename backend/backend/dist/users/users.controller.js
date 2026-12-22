@@ -28,23 +28,24 @@ let UsersController = class UsersController {
         this.usersService = usersService;
         this.sitesService = sitesService;
     }
-    isEmailBeingUsed(email, req) {
-        return this.usersService.isEmailBeingUsed(email, req.user.sub);
+    getMe(req) {
+        return this.usersService.findMe(req.user.sub);
     }
-    findOneByUserId(userId) {
+    async findOneByUserId(userId, req) {
+        await this.usersService.verifySelf(userId, req.user.sub);
         return this.sitesService.findByUserId(userId);
     }
-    regenerateApiKey(id, req) {
-        return this.usersService.regenerateApiKey(id, req.user.sub);
+    regenerateApiKey(userId, req) {
+        return this.usersService.regenerateApiKey(userId, req.user.sub);
     }
-    findOne(id, req) {
-        return this.usersService.findOne(id, req.user.sub);
+    findOne(userId, req) {
+        return this.usersService.findOne(userId, req.user.sub);
     }
-    update(id, updateUserDto, req) {
-        return this.usersService.update(id, updateUserDto, req.user.sub);
+    update(userId, updateUserDto, req) {
+        return this.usersService.update(userId, updateUserDto, req.user.sub);
     }
-    remove(id, req) {
-        return this.usersService.remove(id, req.user.sub);
+    remove(userId, req) {
+        return this.usersService.remove(userId, req.user.sub);
     }
     create(createUserDto, req) {
         return this.usersService.create(createUserDto, req.user.sub);
@@ -55,25 +56,27 @@ let UsersController = class UsersController {
 };
 exports.UsersController = UsersController;
 __decorate([
-    (0, common_1.Get)('/emails/:email'),
-    (0, swagger_1.ApiOperation)({ summary: 'Revisar si un correo está registrado.' }),
+    (0, common_1.Get)('me'),
     (0, common_1.UseGuards)(auth0_guard_1.Auth0Guard),
     (0, swagger_1.ApiBearerAuth)(),
+    (0, swagger_1.ApiOperation)({ summary: 'Obtener el usuario autenticado actual.' }),
     openapi.ApiResponse({ status: 200, type: Object }),
-    __param(0, (0, common_1.Param)('email')),
-    __param(1, (0, common_1.Req)()),
+    __param(0, (0, common_1.Req)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, Object]),
+    __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", void 0)
-], UsersController.prototype, "isEmailBeingUsed", null);
+], UsersController.prototype, "getMe", null);
 __decorate([
     (0, common_1.Get)(':userId/sites'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(auth0_guard_1.Auth0Guard),
     (0, swagger_1.ApiOperation)({ summary: 'Obtener los sitios que hayan sido creados por un usuario.' }),
     openapi.ApiResponse({ status: 200, type: [Object] }),
     __param(0, (0, common_1.Param)('userId')),
+    __param(1, (0, common_1.Req)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
-    __metadata("design:returntype", void 0)
+    __metadata("design:paramtypes", [String, Object]),
+    __metadata("design:returntype", Promise)
 ], UsersController.prototype, "findOneByUserId", null);
 __decorate([
     (0, common_1.Patch)(':id/api-key'),
@@ -138,7 +141,9 @@ __decorate([
 ], UsersController.prototype, "create", null);
 __decorate([
     (0, common_1.Get)(),
-    (0, swagger_1.ApiOperation)({ summary: 'Obtener todos los usuarios creados.' }),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(auth0_guard_1.Auth0Guard),
+    (0, swagger_1.ApiOperation)({ summary: 'Obtener todos los usuarios creados (sin datos sensibles).' }),
     openapi.ApiResponse({ status: 200, type: [Object] }),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),

@@ -21,7 +21,11 @@ async function bootstrap() {
         forbidNonWhitelisted: true,
         transform: true
     }));
-    app.enableCors();
+    app.enableCors({
+        origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+        methods: ['GET', 'POST', 'PATCH', 'DELETE'],
+        allowedHeaders: ['Content-Type', 'Authorization'],
+    });
     await app.listen(process.env.PORT ?? 3000);
 }
 void bootstrap();

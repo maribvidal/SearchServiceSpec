@@ -13,7 +13,7 @@ export declare class UsersService {
         id: string;
     }>;
     verifySelf(targetUserId: string, auth0Id: string): Promise<User>;
-    isEmailBeingUsed(email: string, auth0Id: string): Promise<{
+    findMe(auth0Id: string): Promise<{
         _id: import("mongoose").Types.ObjectId;
     } | null>;
     findAll(): Promise<(import("mongoose").Document<unknown, {}, User, {}, import("mongoose").DefaultSchemaOptions> & User & Required<{

@@ -19,9 +19,8 @@ class CreateSiteDto {
     captureFrequency;
     documentExtractor;
     pageResolver;
-    userId;
     static _OPENAPI_METADATA_FACTORY() {
-        return { name: { required: true, type: () => String }, url: { required: true, type: () => String, format: "uri" }, depthLevel: { required: true, type: () => Number, minimum: 1, maximum: 5 }, captureFrequency: { required: true, type: () => Number, minimum: 1 }, documentExtractor: { required: true, type: () => String }, pageResolver: { required: false, type: () => String }, userId: { required: true, type: () => String } };
+        return { name: { required: true, type: () => String }, url: { required: true, type: () => String, format: "uri" }, depthLevel: { required: true, type: () => Number, minimum: 1, maximum: 5 }, captureFrequency: { required: true, type: () => Number, minimum: 1 }, documentExtractor: { required: true, type: () => String }, pageResolver: { required: false, type: () => String } };
     }
 }
 exports.CreateSiteDto = CreateSiteDto;
@@ -55,9 +54,4 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreateSiteDto.prototype, "pageResolver", void 0);
-__decorate([
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.IsNotEmpty)(),
-    __metadata("design:type", String)
-], CreateSiteDto.prototype, "userId", void 0);
 //# sourceMappingURL=create-site.dto.js.map

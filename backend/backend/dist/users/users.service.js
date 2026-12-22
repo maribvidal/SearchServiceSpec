@@ -18,7 +18,6 @@ const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
 const user_schema_1 = require("./schemas/user.schema");
 const crypto_1 = require("crypto");
-const common_2 = require("@nestjs/common");
 let UsersService = class UsersService {
     userModel;
     constructor(userModel) {
@@ -29,6 +28,9 @@ let UsersService = class UsersService {
         return createdUser.save();
     }
     async verifySelf(targetUserId, auth0Id) {
+        if (!(0, mongoose_2.isValidObjectId)(targetUserId)) {
+            throw new common_1.BadRequestException(`El id "${targetUserId}" no es un ObjectId válido.`);
+        }
         const currentUser = await this.userModel.findOne({ auth0Id }).exec();
         if (!currentUser) {
             throw new common_1.ForbiddenException('Usuario no registrado.');
@@ -38,18 +40,14 @@ let UsersService = class UsersService {
         }
         return currentUser;
     }
-    async isEmailBeingUsed(email, auth0Id) {
-        const user = await this.userModel.findOne({ email }).exec();
+    async findMe(auth0Id) {
+        const user = await this.userModel.findOne({ auth0Id }).exec();
         if (!user)
             return null;
-        if (!user.auth0Id) {
-            user.auth0Id = auth0Id;
-            await user.save();
-        }
         return { _id: user._id };
     }
     findAll() {
-        return this.userModel.find().exec();
+        return this.userModel.find().select('-apiKey -auth0Id').exec();
     }
     async findOne(id, auth0Id) {
         await this.verifySelf(id, auth0Id);
@@ -68,7 +66,7 @@ let UsersService = class UsersService {
         const newApiKey = (0, crypto_1.randomUUID)();
         const updatedUser = await this.userModel.findByIdAndUpdate(userId, { apiKey: newApiKey }, { returnDocument: 'after' }).exec();
         if (!updatedUser) {
-            throw new common_2.NotFoundException(`No se encontró un usuario con el id ${userId}`);
+            throw new common_1.NotFoundException(`No se encontró un usuario con el id ${userId}`);
         }
         return { apiKey: updatedUser.apiKey };
     }

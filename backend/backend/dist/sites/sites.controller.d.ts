@@ -1,30 +1,33 @@
 import { SitesService } from './sites.service';
 import { CreateSiteDto } from './dto/create-site.dto';
 import { UpdateSiteDto } from './dto/update-site.dto';
+import { SnapshotsService } from '../snapshots/snapshots.service';
 export declare class SitesController {
     private readonly sitesService;
-    constructor(sitesService: SitesService);
-    create(createSiteDto: CreateSiteDto): Promise<import("mongoose").Document<unknown, {}, import("./schemas/site.schema").Site, {}, import("mongoose").DefaultSchemaOptions> & import("./schemas/site.schema").Site & Required<{
+    private readonly snapshotsService;
+    constructor(sitesService: SitesService, snapshotsService: SnapshotsService);
+    create(createSiteDto: CreateSiteDto, req: any): Promise<import("mongoose").Document<unknown, {}, import("./schemas/site.schema").Site, {}, import("mongoose").DefaultSchemaOptions> & import("./schemas/site.schema").Site & Required<{
         _id: import("mongoose").Types.ObjectId;
     }> & {
         __v: number;
     } & {
         id: string;
     }>;
-    findAll(): Promise<(import("mongoose").Document<unknown, {}, import("./schemas/site.schema").Site, {}, import("mongoose").DefaultSchemaOptions> & import("./schemas/site.schema").Site & Required<{
+    findAll(req: any): Promise<(import("mongoose").Document<unknown, {}, import("./schemas/site.schema").Site, {}, import("mongoose").DefaultSchemaOptions> & import("./schemas/site.schema").Site & Required<{
         _id: import("mongoose").Types.ObjectId;
     }> & {
         __v: number;
     } & {
         id: string;
     })[]>;
-    findOne(id: string): Promise<(import("mongoose").Document<unknown, {}, import("./schemas/site.schema").Site, {}, import("mongoose").DefaultSchemaOptions> & import("./schemas/site.schema").Site & Required<{
+    findOne(id: string, req: any): Promise<import("./schemas/site.schema").Site>;
+    findSnapshotsBySite(siteId: string, req: any): Promise<(import("mongoose").Document<unknown, {}, import("../snapshots/schemas/snapshot.schema").Snapshot, {}, import("mongoose").DefaultSchemaOptions> & import("../snapshots/schemas/snapshot.schema").Snapshot & Required<{
         _id: import("mongoose").Types.ObjectId;
     }> & {
         __v: number;
     } & {
         id: string;
-    }) | null>;
+    })[]>;
     update(id: string, updateSiteDto: UpdateSiteDto, req: any): Promise<(import("mongoose").Document<unknown, {}, import("./schemas/site.schema").Site, {}, import("mongoose").DefaultSchemaOptions> & import("./schemas/site.schema").Site & Required<{
         _id: import("mongoose").Types.ObjectId;
     }> & {

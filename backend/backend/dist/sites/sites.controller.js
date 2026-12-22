@@ -15,24 +15,30 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.SitesController = void 0;
 const openapi = require("@nestjs/swagger");
 const common_1 = require("@nestjs/common");
+const swagger_1 = require("@nestjs/swagger");
 const sites_service_1 = require("./sites.service");
 const create_site_dto_1 = require("./dto/create-site.dto");
 const update_site_dto_1 = require("./dto/update-site.dto");
-const swagger_1 = require("@nestjs/swagger");
 const auth0_guard_1 = require("../auth/auth0.guard");
+const snapshots_service_1 = require("../snapshots/snapshots.service");
 let SitesController = class SitesController {
     sitesService;
-    constructor(sitesService) {
+    snapshotsService;
+    constructor(sitesService, snapshotsService) {
         this.sitesService = sitesService;
+        this.snapshotsService = snapshotsService;
     }
-    create(createSiteDto) {
-        return this.sitesService.create(createSiteDto);
+    create(createSiteDto, req) {
+        return this.sitesService.create(createSiteDto, req.user.sub);
     }
-    findAll() {
-        return this.sitesService.findAll();
+    findAll(req) {
+        return this.sitesService.findAllByAuth0Id(req.user.sub);
     }
-    findOne(id) {
-        return this.sitesService.findOne(id);
+    findOne(id, req) {
+        return this.sitesService.findOne(id, req.user.sub);
+    }
+    findSnapshotsBySite(siteId, req) {
+        return this.snapshotsService.findSnapshotsBySite(siteId, req.user.sub);
     }
     update(id, updateSiteDto, req) {
         return this.sitesService.update(id, updateSiteDto, req.user.sub);
@@ -44,37 +50,56 @@ let SitesController = class SitesController {
 exports.SitesController = SitesController;
 __decorate([
     (0, common_1.Post)(),
-    (0, swagger_1.ApiOperation)({ summary: 'Crear un nuevo sitio.' }),
-    (0, common_1.UseGuards)(auth0_guard_1.Auth0Guard),
     (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(auth0_guard_1.Auth0Guard),
+    (0, swagger_1.ApiOperation)({ summary: 'Crear un nuevo sitio.' }),
     openapi.ApiResponse({ status: 201, type: Object }),
     __param(0, (0, common_1.Body)()),
+    __param(1, (0, common_1.Req)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [create_site_dto_1.CreateSiteDto]),
+    __metadata("design:paramtypes", [create_site_dto_1.CreateSiteDto, Object]),
     __metadata("design:returntype", void 0)
 ], SitesController.prototype, "create", null);
 __decorate([
     (0, common_1.Get)(),
-    (0, swagger_1.ApiOperation)({ summary: 'Obtener todos los sitios creados.' }),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(auth0_guard_1.Auth0Guard),
+    (0, swagger_1.ApiOperation)({ summary: 'Obtener todos los sitios del usuario autenticado.' }),
     openapi.ApiResponse({ status: 200, type: [Object] }),
+    __param(0, (0, common_1.Req)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
+    __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", void 0)
 ], SitesController.prototype, "findAll", null);
 __decorate([
     (0, common_1.Get)(':id'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(auth0_guard_1.Auth0Guard),
     (0, swagger_1.ApiOperation)({ summary: 'Obtener un sitio específico por su id.' }),
-    openapi.ApiResponse({ status: 200, type: Object }),
+    openapi.ApiResponse({ status: 200, type: require("./schemas/site.schema").Site }),
     __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Req)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [String, Object]),
     __metadata("design:returntype", void 0)
 ], SitesController.prototype, "findOne", null);
 __decorate([
-    (0, common_1.Patch)(':id'),
-    (0, swagger_1.ApiOperation)({ summary: 'Modificar la información de un sitio específico por medio de su id. (No se pueden modificar los siguientes campos: name, url, userId)' }),
-    (0, common_1.UseGuards)(auth0_guard_1.Auth0Guard),
+    (0, common_1.Get)(':siteId/snapshots'),
     (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(auth0_guard_1.Auth0Guard),
+    (0, swagger_1.ApiOperation)({ summary: 'Obtener las capturas (snapshots) de un sitio.' }),
+    openapi.ApiResponse({ status: 200, type: [Object] }),
+    __param(0, (0, common_1.Param)('siteId')),
+    __param(1, (0, common_1.Req)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, Object]),
+    __metadata("design:returntype", void 0)
+], SitesController.prototype, "findSnapshotsBySite", null);
+__decorate([
+    (0, common_1.Patch)(':id'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(auth0_guard_1.Auth0Guard),
+    (0, swagger_1.ApiOperation)({ summary: 'Modificar la información de un sitio específico por medio de su id. (No se pueden modificar los siguientes campos: name, url, userId)' }),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Body)()),
@@ -85,9 +110,9 @@ __decorate([
 ], SitesController.prototype, "update", null);
 __decorate([
     (0, common_1.Delete)(':id'),
-    (0, swagger_1.ApiOperation)({ summary: 'Eliminar un sitio específico por medio de su id.' }),
-    (0, common_1.UseGuards)(auth0_guard_1.Auth0Guard),
     (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(auth0_guard_1.Auth0Guard),
+    (0, swagger_1.ApiOperation)({ summary: 'Eliminar un sitio específico por medio de su id.' }),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Req)()),
@@ -97,6 +122,7 @@ __decorate([
 ], SitesController.prototype, "remove", null);
 exports.SitesController = SitesController = __decorate([
     (0, common_1.Controller)('sites'),
-    __metadata("design:paramtypes", [sites_service_1.SitesService])
+    __metadata("design:paramtypes", [sites_service_1.SitesService,
+        snapshots_service_1.SnapshotsService])
 ], SitesController);
 //# sourceMappingURL=sites.controller.js.map

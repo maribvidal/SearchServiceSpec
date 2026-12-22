@@ -5,5 +5,4 @@ export declare class CreateSiteDto {
     captureFrequency: number;
     documentExtractor: string;
     pageResolver?: string;
-    userId: string;
 }
