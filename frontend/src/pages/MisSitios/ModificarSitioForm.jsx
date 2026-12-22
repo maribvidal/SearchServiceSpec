@@ -1,7 +1,8 @@
 import { Save } from 'lucide-react';
 import CodeEditor from '../../components/CodeEditor.jsx';
+import ExtractorTester from '../../components/ExtractorTester.jsx';
 
-function ModificarSitioForm({ handleSubmit, siteUpdateInfo, setSiteUpdateInfo }) {
+function ModificarSitioForm({ handleSubmit, siteUpdateInfo, setSiteUpdateInfo, siteUrl }) {
   return (
     <form className="form-stack" onSubmit={handleSubmit}>
       <div className="form-grid">
@@ -58,6 +59,8 @@ function ModificarSitioForm({ handleSubmit, siteUpdateInfo, setSiteUpdateInfo })
           }
         />
       </div>
+
+      <ExtractorTester url={siteUrl} documentExtractor={siteUpdateInfo.docextr} pageResolver={siteUpdateInfo.pageres} />
 
       <div>
         <button type="submit" className="btn-primary">

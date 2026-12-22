@@ -1,5 +1,6 @@
 import { Save } from 'lucide-react';
 import CodeEditor from '../../components/CodeEditor.jsx';
+import ExtractorTester from '../../components/ExtractorTester.jsx';
 
 const DOC_EXTRACTOR_PLACEHOLDER = `function (request, response) {
   const $ = cheerio.load(response.body);
@@ -104,6 +105,12 @@ function RegistrarSitioForm({ handleSubmit, siteCreateInfo, setSiteCreateInfo })
           }
         />
       </div>
+
+      <ExtractorTester
+        url={siteCreateInfo.url}
+        documentExtractor={siteCreateInfo.docextr}
+        pageResolver={siteCreateInfo.pageres}
+      />
 
       <div>
         <button type="submit" className="btn-primary">

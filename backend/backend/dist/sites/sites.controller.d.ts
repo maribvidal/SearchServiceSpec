@@ -2,6 +2,7 @@ import { SitesService } from './sites.service';
 import { CreateSiteDto } from './dto/create-site.dto';
 import { UpdateSiteDto } from './dto/update-site.dto';
 import { SnapshotsService } from '../snapshots/snapshots.service';
+import { TestExtractorDto } from './dto/test-extractor.dto';
 export declare class SitesController {
     private readonly sitesService;
     private readonly snapshotsService;
@@ -42,4 +43,12 @@ export declare class SitesController {
     } & {
         id: string;
     }) | null>;
+    testExtractor(dto: TestExtractorDto): Promise<{
+        url: string;
+        elapsedMs: number;
+        documentsCount: number;
+        documents: Record<string, any>[];
+        linksCount: number;
+        links: string[];
+    }>;
 }

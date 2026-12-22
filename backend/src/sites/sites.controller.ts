@@ -1,10 +1,11 @@
-import { Controller, Req, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
+import { Controller, Req, Get, Post, Body, Patch, Param, Delete, UseGuards, HttpCode, HttpStatus } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { SitesService } from './sites.service';
 import { CreateSiteDto } from './dto/create-site.dto';
 import { UpdateSiteDto } from './dto/update-site.dto';
 import { Auth0Guard } from '../auth/auth0.guard';
 import { SnapshotsService } from '../snapshots/snapshots.service';
+import { TestExtractorDto } from './dto/test-extractor.dto';
 
 @Controller('sites')
 export class SitesController {
@@ -59,5 +60,14 @@ export class SitesController {
   @ApiOperation({ summary: 'Eliminar un sitio específico por medio de su id.' })
   remove(@Param('id') id: string, @Req() req: any) {
     return this.sitesService.remove(id, req.user.sub);
+  }
+
+  @Post('test-extractor')
+  @HttpCode(HttpStatus.OK)
+  @ApiBearerAuth()
+  @UseGuards(Auth0Guard)
+  @ApiOperation({ summary: 'Probar documentExtractor y pageResolver en vivo sobre una URL.' })
+  testExtractor(@Body() dto: TestExtractorDto) {
+    return this.sitesService.testExtractor(dto);
   }
 }

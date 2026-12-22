@@ -1,3 +1,4 @@
+import { TestExtractorDto } from './dto/test-extractor.dto';
 import { Model } from 'mongoose';
 import { Site } from './schemas/site.schema';
 import { User } from '../users/schemas/user.schema';
@@ -45,4 +46,12 @@ export declare class SitesService {
     } & {
         id: string;
     }) | null>;
+    testExtractor(dto: TestExtractorDto): Promise<{
+        url: string;
+        elapsedMs: number;
+        documentsCount: number;
+        documents: Record<string, any>[];
+        linksCount: number;
+        links: string[];
+    }>;
 }

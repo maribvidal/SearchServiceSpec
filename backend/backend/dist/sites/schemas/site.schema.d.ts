@@ -46,24 +46,6 @@ export declare const SiteSchema: mongoose.Schema<Site, mongoose.Model<Site, any,
     }, "id"> & mongoose.HydratedDocumentOverrides<{
         id: string;
     }>> | undefined;
-    depthLevel?: mongoose.SchemaDefinitionProperty<number, Site, mongoose.Document<unknown, {}, Site, {
-        id: string;
-    }, mongoose.DefaultSchemaOptions> & Omit<Site & Required<{
-        _id: mongoose.Types.ObjectId;
-    }> & {
-        __v: number;
-    }, "id"> & mongoose.HydratedDocumentOverrides<{
-        id: string;
-    }>> | undefined;
-    captureFrequency?: mongoose.SchemaDefinitionProperty<number, Site, mongoose.Document<unknown, {}, Site, {
-        id: string;
-    }, mongoose.DefaultSchemaOptions> & Omit<Site & Required<{
-        _id: mongoose.Types.ObjectId;
-    }> & {
-        __v: number;
-    }, "id"> & mongoose.HydratedDocumentOverrides<{
-        id: string;
-    }>> | undefined;
     documentExtractor?: mongoose.SchemaDefinitionProperty<string, Site, mongoose.Document<unknown, {}, Site, {
         id: string;
     }, mongoose.DefaultSchemaOptions> & Omit<Site & Required<{
@@ -74,6 +56,24 @@ export declare const SiteSchema: mongoose.Schema<Site, mongoose.Model<Site, any,
         id: string;
     }>> | undefined;
     pageResolver?: mongoose.SchemaDefinitionProperty<string | undefined, Site, mongoose.Document<unknown, {}, Site, {
+        id: string;
+    }, mongoose.DefaultSchemaOptions> & Omit<Site & Required<{
+        _id: mongoose.Types.ObjectId;
+    }> & {
+        __v: number;
+    }, "id"> & mongoose.HydratedDocumentOverrides<{
+        id: string;
+    }>> | undefined;
+    depthLevel?: mongoose.SchemaDefinitionProperty<number, Site, mongoose.Document<unknown, {}, Site, {
+        id: string;
+    }, mongoose.DefaultSchemaOptions> & Omit<Site & Required<{
+        _id: mongoose.Types.ObjectId;
+    }> & {
+        __v: number;
+    }, "id"> & mongoose.HydratedDocumentOverrides<{
+        id: string;
+    }>> | undefined;
+    captureFrequency?: mongoose.SchemaDefinitionProperty<number, Site, mongoose.Document<unknown, {}, Site, {
         id: string;
     }, mongoose.DefaultSchemaOptions> & Omit<Site & Required<{
         _id: mongoose.Types.ObjectId;

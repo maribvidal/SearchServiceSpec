@@ -47,3 +47,12 @@ export const getSiteById = async (siteId) => {
         throw error
     }
 }
+
+export const testExtractor = async ({ url, documentExtractor, pageResolver }) => {
+  const payload = { url, documentExtractor };
+  if (pageResolver && pageResolver.trim() !== '') {
+    payload.pageResolver = pageResolver;
+  }
+  const response = await testAPI.post('/sites/test-extractor', payload);
+  return response.data;
+};

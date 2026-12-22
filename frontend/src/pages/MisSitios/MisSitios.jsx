@@ -47,6 +47,7 @@ function MisSitios({ userId }) {
     setEditingSite({
       id: site._id,
       name: site.name,
+      url: site.url,
     });
     setSiteUpdateInfo({
       depthlevel: site.depthLevel || '',
@@ -164,6 +165,7 @@ function MisSitios({ userId }) {
           handleSubmit={handleUpdateSubmit}
           siteUpdateInfo={siteUpdateInfo}
           setSiteUpdateInfo={setSiteUpdateInfo}
+          siteUrl={editingSite?.url}
         />
       </Modal>
 
