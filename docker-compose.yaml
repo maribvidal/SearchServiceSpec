@@ -1,0 +1,46 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - MONGODB_CONNECTION=${MONGODB_CONNECTION}
+      - FRONTEND_URL=${FRONTEND_URL}
+      - AUTH0_ISSUER_BASE_URL=${AUTH0_ISSUER_BASE_URL}
+      - AUTH0_AUDIENCE=${AUTH0_AUDIENCE}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+
+  crawler-service:
+    build:
+      context: ./crawler-service
+    restart: unless-stopped
+    environment:
+      - PORT=3001
+      - MONGODB_CONNECTION=${MONGODB_CONNECTION}
+
+  search-service:
+    build:
+      context: ./search-service
+    restart: unless-stopped
+    ports:
+      - "3002:3002"
+    environment:
+      - PORT=3002
+      - MONGODB_CONNECTION=${MONGODB_CONNECTION}
+      - FRONTEND_URL=${FRONTEND_URL}
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        - VITE_AUTH0_DOMAIN=${VITE_AUTH0_DOMAIN}
+        - VITE_AUTH0_CLIENT_ID=${VITE_AUTH0_CLIENT_ID}
+        - VITE_AUTH0_AUDIENCE=${VITE_AUTH0_AUDIENCE}
+        - VITE_BACKEND_URL=${VITE_BACKEND_URL}
+        - VITE_SEARCH_SERVICE_URL=${VITE_SEARCH_SERVICE_URL}
+    restart: unless-stopped
+    ports:
+      - "80:80"
