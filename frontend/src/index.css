@@ -765,3 +765,14 @@ th {
   gap: 8px;
   flex-wrap: wrap;
 }
+
+/* Playground de Búsqueda */
+.playground-input-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.playground-input-row input {
+  flex: 1;
+}

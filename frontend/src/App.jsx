@@ -15,6 +15,7 @@ import CapturasPage from './pages/Capturas/CapturasPage.jsx';
 import MonitorearAccesoPage from './pages/Monitoreo/MonitorearAccesoPage.jsx';
 import { getCurrentUser, createUser } from './services/UsersService.js'
 import LandingPage from './components/LandingPage.jsx';
+import PlaygroundPage from './pages/Playground/PlaygroundPage.jsx';
 
 function App() {
   const [loggedUserId, setLoggedUserId] = useState('')
@@ -80,6 +81,7 @@ function App() {
               <Route path="/micuenta" element={<MiCuentaPage userId={loggedUserId} />} />
               <Route path="/sitios/:siteId/capturas" element={<CapturasPage />} />
               <Route path="/sitios/:siteId/monitoreo" element={<MonitorearAccesoPage />} />
+              <Route path="/playground" element={<PlaygroundPage userId={loggedUserId} />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </main>
