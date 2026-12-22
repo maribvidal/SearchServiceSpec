@@ -14,16 +14,19 @@ export class UsersController {
   ) {}
 
   @Get('me')
-  @ApiBearerAuth()
   @UseGuards(Auth0Guard)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Obtener el usuario autenticado actual.' })
   getMe(@Req() req: any) {
     return this.usersService.findMe(req.user.sub);
   }
 
   @Get(':userId/sites')
+  @ApiBearerAuth()
+  @UseGuards(Auth0Guard)
   @ApiOperation({ summary: 'Obtener los sitios que hayan sido creados por un usuario.' })
-  findOneByUserId(@Param('userId') userId: string) {
+  async findOneByUserId(@Param('userId') userId: string, @Req() req: any) {
+    await this.usersService.verifySelf(userId, req.user.sub);
     return this.sitesService.findByUserId(userId);
   }
 
@@ -31,32 +34,32 @@ export class UsersController {
   @ApiOperation({ summary: 'Generar o renovar el API Key de un usuario.' })
   @UseGuards(Auth0Guard)
   @ApiBearerAuth()
-  regenerateApiKey(@Param('id') id: string, @Req() req: any) {
-    return this.usersService.regenerateApiKey(id, req.user.sub);
+  regenerateApiKey(@Param('id') userId: string, @Req() req: any) {
+    return this.usersService.regenerateApiKey(userId, req.user.sub);
   }
 
   @Get(':id')
   @ApiOperation({ summary: 'Obtener un usuario específico por su id.' })
   @UseGuards(Auth0Guard)
   @ApiBearerAuth()
-  findOne(@Param('id') id: string, @Req() req: any) {
-    return this.usersService.findOne(id, req.user.sub);
+  findOne(@Param('id') userId: string, @Req() req: any) {
+    return this.usersService.findOne(userId, req.user.sub);
   }
 
   @Patch(':id')
   @ApiOperation({ summary: 'Modificar la información de un usuario específico por medio de su id.'})
   @UseGuards(Auth0Guard)
   @ApiBearerAuth()
-  update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto, @Req() req: any) {
-    return this.usersService.update(id, updateUserDto, req.user.sub);
+  update(@Param('id') userId: string, @Body() updateUserDto: UpdateUserDto, @Req() req: any) {
+    return this.usersService.update(userId, updateUserDto, req.user.sub);
   }
 
   @Delete(':id')
   @ApiOperation({ summary: 'Eliminar un usuario específico por medio de su id.' })
   @UseGuards(Auth0Guard)
   @ApiBearerAuth()
-  remove(@Param('id') id: string, @Req() req: any) {
-    return this.usersService.remove(id, req.user.sub);
+  remove(@Param('id') userId: string, @Req() req: any) {
+    return this.usersService.remove(userId, req.user.sub);
   }
 
   @Post()
@@ -68,7 +71,9 @@ export class UsersController {
   }
 
   @Get()
-  @ApiOperation({ summary: 'Obtener todos los usuarios creados.' })
+  @ApiBearerAuth()
+  @UseGuards(Auth0Guard)
+  @ApiOperation({ summary: 'Obtener todos los usuarios creados (sin datos sensibles).' })
   findAll() {
     return this.usersService.findAll();
   }
