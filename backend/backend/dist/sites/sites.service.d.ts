@@ -4,6 +4,7 @@ import { Site } from './schemas/site.schema';
 import { User } from '../users/schemas/user.schema';
 import { UpdateSiteDto } from './dto/update-site.dto';
 import { CreateSiteDto } from './dto/create-site.dto';
+import { GenerateScriptsDto } from './dto/generate-scripts.dto';
 export declare class SitesService {
     private siteModel;
     private userModel;
@@ -53,5 +54,17 @@ export declare class SitesService {
         documents: Record<string, any>[];
         linksCount: number;
         links: string[];
+    }>;
+    private simplifyHtmlForPrompt;
+    private buildFallbackScripts;
+    generateScripts(dto: GenerateScriptsDto): Promise<{
+        note: string;
+        pageResolver?: string | undefined;
+        documentExtractor?: string | undefined;
+        source: string;
+    } | {
+        pageResolver?: any;
+        documentExtractor?: any;
+        source: string;
     }>;
 }

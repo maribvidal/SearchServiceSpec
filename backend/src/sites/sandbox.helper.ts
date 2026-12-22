@@ -38,6 +38,8 @@ async function executeInSandbox(
 
   const sandbox = {
     cheerio,
+    URL,
+    URLSearchParams,
     __request: request,
     __response: response,
   };

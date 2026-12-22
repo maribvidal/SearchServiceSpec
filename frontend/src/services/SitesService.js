@@ -56,3 +56,12 @@ export const testExtractor = async ({ url, documentExtractor, pageResolver }) =>
   const response = await testAPI.post('/sites/test-extractor', payload);
   return response.data;
 };
+
+export const generateScripts = async ({ url, prompt, target = 'both' }) => {
+  const response = await testAPI.post('/sites/generate-scripts', {
+    url,
+    prompt,
+    target,
+  });
+  return response.data;
+};

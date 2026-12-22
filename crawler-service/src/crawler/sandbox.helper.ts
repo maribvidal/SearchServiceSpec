@@ -45,6 +45,8 @@ async function executeInSandbox(
   // Contexto mínimo: solo exponemos cheerio y los datos de la petición/respuesta
   const sandbox = {
     cheerio,
+    URL,
+    URLSearchParams,
     __request: request,
     __response: response,
   };

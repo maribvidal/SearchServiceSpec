@@ -22,6 +22,7 @@ const update_site_dto_1 = require("./dto/update-site.dto");
 const auth0_guard_1 = require("../auth/auth0.guard");
 const snapshots_service_1 = require("../snapshots/snapshots.service");
 const test_extractor_dto_1 = require("./dto/test-extractor.dto");
+const generate_scripts_dto_1 = require("./dto/generate-scripts.dto");
 let SitesController = class SitesController {
     sitesService;
     snapshotsService;
@@ -49,6 +50,9 @@ let SitesController = class SitesController {
     }
     testExtractor(dto) {
         return this.sitesService.testExtractor(dto);
+    }
+    generateScripts(dto) {
+        return this.sitesService.generateScripts(dto);
     }
 };
 exports.SitesController = SitesController;
@@ -136,6 +140,18 @@ __decorate([
     __metadata("design:paramtypes", [test_extractor_dto_1.TestExtractorDto]),
     __metadata("design:returntype", void 0)
 ], SitesController.prototype, "testExtractor", null);
+__decorate([
+    (0, common_1.Post)('generate-scripts'),
+    (0, common_1.HttpCode)(common_1.HttpStatus.OK),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(auth0_guard_1.Auth0Guard),
+    (0, swagger_1.ApiOperation)({ summary: 'Generar documentExtractor y/o pageResolver con IA a partir de una URL.' }),
+    openapi.ApiResponse({ status: common_1.HttpStatus.OK, type: Object }),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [generate_scripts_dto_1.GenerateScriptsDto]),
+    __metadata("design:returntype", void 0)
+], SitesController.prototype, "generateScripts", null);
 exports.SitesController = SitesController = __decorate([
     (0, common_1.Controller)('sites'),
     __metadata("design:paramtypes", [sites_service_1.SitesService,

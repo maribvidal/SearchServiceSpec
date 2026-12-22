@@ -3,6 +3,7 @@ import { CreateSiteDto } from './dto/create-site.dto';
 import { UpdateSiteDto } from './dto/update-site.dto';
 import { SnapshotsService } from '../snapshots/snapshots.service';
 import { TestExtractorDto } from './dto/test-extractor.dto';
+import { GenerateScriptsDto } from './dto/generate-scripts.dto';
 export declare class SitesController {
     private readonly sitesService;
     private readonly snapshotsService;
@@ -50,5 +51,15 @@ export declare class SitesController {
         documents: Record<string, any>[];
         linksCount: number;
         links: string[];
+    }>;
+    generateScripts(dto: GenerateScriptsDto): Promise<{
+        note: string;
+        pageResolver?: string | undefined;
+        documentExtractor?: string | undefined;
+        source: string;
+    } | {
+        pageResolver?: any;
+        documentExtractor?: any;
+        source: string;
     }>;
 }

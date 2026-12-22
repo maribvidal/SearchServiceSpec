@@ -1,4 +1,5 @@
 import { Save } from 'lucide-react';
+import AiScriptGenerator from '../../components/AiScriptGenerator.jsx';
 import CodeEditor from '../../components/CodeEditor.jsx';
 import ExtractorTester from '../../components/ExtractorTester.jsx';
 
@@ -37,6 +38,17 @@ function ModificarSitioForm({ handleSubmit, siteUpdateInfo, setSiteUpdateInfo, s
           />
         </div>
       </div>
+
+      <AiScriptGenerator
+        url={siteUrl}
+        onGenerated={({ documentExtractor, pageResolver }) =>
+          setSiteUpdateInfo((prev) => ({
+            ...prev,
+            ...(documentExtractor ? { docextr: documentExtractor } : {}),
+            ...(pageResolver ? { pageres: pageResolver } : {}),
+          }))
+        }
+      />
 
       <div className="form-group">
         <label>Document extractor (Script JS):</label>

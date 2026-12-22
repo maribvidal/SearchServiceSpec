@@ -6,6 +6,7 @@ import { UpdateSiteDto } from './dto/update-site.dto';
 import { Auth0Guard } from '../auth/auth0.guard';
 import { SnapshotsService } from '../snapshots/snapshots.service';
 import { TestExtractorDto } from './dto/test-extractor.dto';
+import { GenerateScriptsDto } from './dto/generate-scripts.dto';
 
 @Controller('sites')
 export class SitesController {
@@ -69,5 +70,14 @@ export class SitesController {
   @ApiOperation({ summary: 'Probar documentExtractor y pageResolver en vivo sobre una URL.' })
   testExtractor(@Body() dto: TestExtractorDto) {
     return this.sitesService.testExtractor(dto);
+  }
+
+  @Post('generate-scripts')
+  @HttpCode(HttpStatus.OK)
+  @ApiBearerAuth()
+  @UseGuards(Auth0Guard)
+  @ApiOperation({ summary: 'Generar documentExtractor y/o pageResolver con IA a partir de una URL.' })
+  generateScripts(@Body() dto: GenerateScriptsDto) {
+    return this.sitesService.generateScripts(dto);
   }
 }
