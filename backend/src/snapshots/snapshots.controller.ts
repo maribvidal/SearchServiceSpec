@@ -9,12 +9,6 @@ import { SnapshotsService } from './snapshots.service';
 export class SnapshotsController {
   constructor(private readonly snapshotsService: SnapshotsService) {}
 
-  @Get('site/:siteId')
-  @ApiOperation({ summary: 'Obtener las capturas (snapshots) de un sitio.' })
-  findSnapshotsBySite(@Param('siteId') siteId: string, @Req() req: any) {
-    return this.snapshotsService.findSnapshotsBySite(siteId, req.user.sub);
-  }
-
   @Get(':snapshotId/documents')
   @ApiOperation({ summary: 'Obtener los documentos extraídos de una captura.' })
   findDocumentsBySnapshot(@Param('snapshotId') snapshotId: string, @Req() req: any) {

@@ -1,5 +1,6 @@
 import { Controller, Req, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
 import { SitesService } from './sites.service';
+import { SnapshotsService } from '../snapshots/snapshots.service';
 import { CreateSiteDto } from './dto/create-site.dto';
 import { UpdateSiteDto } from './dto/update-site.dto';
 import { ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
@@ -7,7 +8,10 @@ import { Auth0Guard } from '../auth/auth0.guard';
 
 @Controller('sites')
 export class SitesController {
-  constructor(private readonly sitesService: SitesService) {}
+  constructor(
+    private readonly sitesService: SitesService,
+    private readonly snapshotsService: SnapshotsService,
+  ) {}
 
   @Post()
   @ApiOperation({ summary: 'Crear un nuevo sitio.' })
@@ -27,6 +31,14 @@ export class SitesController {
   @ApiOperation({ summary: 'Obtener un sitio específico por su id.' })
   findOne(@Param('id') id: string) {
     return this.sitesService.findOne(id);
+  }
+
+  @Get(':siteId/snapshots')
+  @ApiBearerAuth()
+  @UseGuards(Auth0Guard)
+  @ApiOperation({ summary: 'Obtener las capturas (snapshots) de un sitio.' })
+  findSnapshotsBySite(@Param('siteId') siteId: string, @Req() req: any) {
+    return this.snapshotsService.findSnapshotsBySite(siteId, req.user.sub);
   }
 
   @Patch(':id')

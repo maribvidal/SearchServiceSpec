@@ -1,7 +1,7 @@
 import { testAPI } from './api.js';
 
 export const getSnapshotsBySite = async (siteId) => {
-  const response = await testAPI.get(`/snapshots/site/${siteId}`);
+  const response = await testAPI.get(`/sites/${siteId}/snapshots`);
   return response.data;
 };
 

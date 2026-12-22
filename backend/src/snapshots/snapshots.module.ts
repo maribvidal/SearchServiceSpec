@@ -8,14 +8,16 @@ import { Snapshot, SnapshotSchema } from './schemas/snapshot.schema';
 import { User, UserSchema } from '../users/schemas/user.schema';
 
 @Module({
-  imports: [MongooseModule.forFeature(
-      [
-        { name: Snapshot.name, schema: SnapshotSchema },
-        { name: CrawledDocument.name, schema: CrawledDocumentSchema },
-        { name: Site.name, schema: SiteSchema },
-        { name: User.name, schema: UserSchema },
-    ])],
+  imports: [
+    MongooseModule.forFeature([
+      { name: Snapshot.name, schema: SnapshotSchema },
+      { name: CrawledDocument.name, schema: CrawledDocumentSchema },
+      { name: Site.name, schema: SiteSchema },
+      { name: User.name, schema: UserSchema },
+    ]),
+  ],
   controllers: [SnapshotsController],
-  providers: [SnapshotsService]
+  providers: [SnapshotsService],
+  exports: [SnapshotsService],
 })
 export class SnapshotsModule {}
