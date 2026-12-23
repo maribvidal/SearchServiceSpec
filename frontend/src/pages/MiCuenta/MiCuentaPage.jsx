@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { getUserById, regenerateApiKey } from '../../services/UsersService.js';
+
 import Modal from '../../components/Modal.jsx';
 import Popup from '../../components/Popup.jsx';
+import LoadingState from '../../components/LoadingState.jsx';
 
 const SEARCH_SERVICE_URL = import.meta.env.VITE_SEARCH_SERVICE_URL
 
@@ -54,7 +56,14 @@ function MiCuentaPage({ userId }) {
     }
   };
 
-  if (isLoading) return <h2>Cargando información de tu cuenta...</h2>;
+  if (isLoading) {
+    return (
+      <LoadingState
+        title="Cargando tu cuenta..."
+        subtitle="Obteniendo tu perfil y API Key."
+      />
+    );
+  }
   if (!userData) return <h2>No se encontró la información del usuario.</h2>;
 
   return (

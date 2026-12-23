@@ -1,11 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Check, Code2, Copy, ExternalLink, LayoutGrid } from 'lucide-react';
+import { Check, Code2, Copy, ExternalLink, GitCompare, LayoutGrid } from 'lucide-react';
 import { getSiteById } from '../../services/SitesService.js';
 import { getDocumentsBySnapshot, getSnapshotsBySite } from '../../services/SnapshotsService.js';
 import { formatArgDate } from '../../utils/dateFormat.js';
+import LoadingState from '../../components/LoadingState.jsx';
 
 const STANDARD_KEYS = new Set(['name', 'title', 'url', 'description']);
+
+const getDocKey = (doc) => {
+  const url = doc.url || doc.data?.url || '';
+  const name = doc.name || doc.data?.name || doc.data?.title || '';
+  return `${url}::${name}`;
+};
 
 function CapturasPage() {
   const { siteId } = useParams();
@@ -15,7 +22,13 @@ function CapturasPage() {
   const [documents, setDocuments] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [copied, setCopied] = useState(false);
-  const [viewMode, setViewMode] = useState('cards'); // 'cards' | 'json'
+  const [viewMode, setViewMode] = useState('cards'); // 'cards' | 'json' | 'compare'
+
+  // Estados para el comparador de capturas
+  const [compareSnapshotId, setCompareSnapshotId] = useState('');
+  const [compareDocuments, setCompareDocuments] = useState([]);
+  const [isComparingLoading, setIsComparingLoading] = useState(false);
+  const [diffFilter, setDiffFilter] = useState('all'); // 'all' | 'added' | 'removed' | 'modified'
 
   useEffect(() => {
     const loadInitial = async () => {
@@ -53,15 +66,93 @@ function CapturasPage() {
     loadDocs();
   }, [selectedSnapshotId]);
 
+  // Selecciona automáticamente la captura anterior al cambiar la captura principal
+  useEffect(() => {
+    if (snapshots.length < 2 || !selectedSnapshotId) {
+      setCompareSnapshotId('');
+      return;
+    }
+
+    const currentIndex = snapshots.findIndex((s) => s._id === selectedSnapshotId);
+    const fallbackSnap =
+      snapshots[currentIndex + 1] || snapshots.find((s) => s._id !== selectedSnapshotId);
+
+    setCompareSnapshotId(fallbackSnap ? fallbackSnap._id : '');
+  }, [snapshots, selectedSnapshotId]);
+
+  // Carga los documentos de la captura base solo cuando está activo el modo 'compare'
+  useEffect(() => {
+    if (viewMode !== 'compare' || !compareSnapshotId) return;
+
+    const loadCompareDocs = async () => {
+      setIsComparingLoading(true);
+      try {
+        const docs = await getDocumentsBySnapshot(compareSnapshotId);
+        setCompareDocuments(docs);
+      } catch (error) {
+        console.error('Error cargando documentos para comparar:', error);
+      } finally {
+        setIsComparingLoading(false);
+      }
+    };
+
+    loadCompareDocs();
+  }, [viewMode, compareSnapshotId]);
+
+  const comparison = useMemo(() => {
+    if (viewMode !== 'compare') {
+      return { added: [], removed: [], modified: [], unchangedCount: 0 };
+    }
+
+    const baseMap = new Map(compareDocuments.map((doc) => [getDocKey(doc), doc]));
+    const currentMap = new Map(documents.map((doc) => [getDocKey(doc), doc]));
+
+    const added = [];
+    const removed = [];
+    const modified = [];
+    let unchangedCount = 0;
+
+    for (const [key, currDoc] of currentMap.entries()) {
+      const prevDoc = baseMap.get(key);
+      if (!prevDoc) {
+        added.push(currDoc);
+      } else if (
+        (currDoc.description || '') !== (prevDoc.description || '') ||
+        JSON.stringify(currDoc.data || {}) !== JSON.stringify(prevDoc.data || {})
+      ) {
+        modified.push({ current: currDoc, previous: prevDoc });
+      } else {
+        unchangedCount += 1;
+      }
+    }
+
+    for (const [key, prevDoc] of baseMap.entries()) {
+      if (!currentMap.has(key)) {
+        removed.push(prevDoc);
+      }
+    }
+
+    return { added, removed, modified, unchangedCount };
+  }, [viewMode, documents, compareDocuments]);
+
   const extractedPayload = documents.map((doc) => doc.data);
+  const canCopy = viewMode === 'json' && documents.length > 0;
 
   const handleCopyAll = async () => {
+    if (!canCopy) return;
     await navigator.clipboard.writeText(JSON.stringify(extractedPayload, null, 2));
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
-  if (isLoading) return <h2>Cargando capturas...</h2>;
+  if (isLoading) {
+    return (
+      <LoadingState
+        title="Cargando capturas..."
+        subtitle="Recuperando el historial de snapshots del sitio."
+      />
+    );
+  }
 
   return (
     <section>
@@ -127,13 +218,32 @@ function CapturasPage() {
                     <Code2 size={15} />
                     JSON
                   </button>
+                  <button
+                    type="button"
+                    className={`toggle-btn ${viewMode === 'compare' ? 'active' : ''}`}
+                    onClick={() => setViewMode('compare')}
+                    disabled={snapshots.length < 2}
+                    title={
+                      snapshots.length < 2
+                        ? 'Necesitás al menos 2 capturas para comparar'
+                        : 'Comparar contra otra captura'
+                    }
+                  >
+                    <GitCompare size={15} />
+                    Comparar
+                  </button>
                 </div>
 
                 <button
                   type="button"
-                  className="btn-primary"
+                  className={canCopy ? 'btn-primary' : ''}
                   onClick={handleCopyAll}
-                  disabled={documents.length === 0}
+                  disabled={!canCopy}
+                  title={
+                    viewMode !== 'json'
+                      ? 'Cambiá a la vista JSON para copiar el payload completo'
+                      : 'Copiar JSON completo'
+                  }
                 >
                   {copied ? <Check size={15} /> : <Copy size={15} />}
                   {copied ? '¡Copiado!' : 'Copiar todo'}
@@ -141,7 +251,145 @@ function CapturasPage() {
               </div>
             </div>
 
-            {documents.length === 0 ? (
+            {viewMode === 'compare' ? (
+              <div className="compare-container">
+                <div className="compare-controls">
+                  <label htmlFor="compare-select">
+                    <strong>Comparar captura seleccionada contra:</strong>
+                  </label>
+                  <select
+                    id="compare-select"
+                    value={compareSnapshotId}
+                    onChange={(e) => setCompareSnapshotId(e.target.value)}
+                  >
+                    {snapshots
+                      .filter((s) => s._id !== selectedSnapshotId)
+                      .map((snap) => (
+                        <option key={snap._id} value={snap._id}>
+                          {formatArgDate(snap.startedAt)} ({snap.status} — {snap.pagesVisited} págs.)
+                        </option>
+                      ))}
+                  </select>
+                </div>
+
+                {isComparingLoading ? (
+                  <LoadingState
+                    title="Comparando capturas..."
+                    subtitle="Cargando documentos de la captura base."
+                  />
+                ) : (
+                  <>
+                    <div className="compare-summary">
+                      <button
+                        type="button"
+                        className={`compare-pill ${diffFilter === 'all' ? 'active' : ''}`}
+                        onClick={() => setDiffFilter('all')}
+                      >
+                        Todos (
+                        {comparison.added.length +
+                          comparison.removed.length +
+                          comparison.modified.length}
+                        )
+                      </button>
+                      <button
+                        type="button"
+                        className={`compare-pill pill-added ${diffFilter === 'added' ? 'active' : ''}`}
+                        onClick={() => setDiffFilter('added')}
+                      >
+                        + {comparison.added.length} agregados
+                      </button>
+                      <button
+                        type="button"
+                        className={`compare-pill pill-modified ${diffFilter === 'modified' ? 'active' : ''}`}
+                        onClick={() => setDiffFilter('modified')}
+                      >
+                        ~ {comparison.modified.length} modificados
+                      </button>
+                      <button
+                        type="button"
+                        className={`compare-pill pill-removed ${diffFilter === 'removed' ? 'active' : ''}`}
+                        onClick={() => setDiffFilter('removed')}
+                      >
+                        - {comparison.removed.length} eliminados
+                      </button>
+                      <span className="compare-unchanged">
+                        = {comparison.unchangedCount} sin cambios
+                      </span>
+                    </div>
+
+                    {comparison.added.length === 0 &&
+                    comparison.removed.length === 0 &&
+                    comparison.modified.length === 0 ? (
+                      <p className="welcome-text" style={{ margin: 0 }}>
+                        No hay diferencias entre ambas capturas.
+                      </p>
+                    ) : (
+                      <div className="docs-cards-list">
+                        {(diffFilter === 'all' || diffFilter === 'added') &&
+                          comparison.added.map((doc, idx) => (
+                            <article key={`add-${doc._id || idx}`} className="doc-item-card diff-added">
+                              <div className="doc-item-header">
+                                <h4>{doc.name || doc.data?.name || doc.data?.title || 'Sin título'}</h4>
+                                <span className="badge badge-completed">Agregado</span>
+                              </div>
+                              {doc.url && <p className="doc-item-url">{doc.url}</p>}
+                              {doc.description && <p className="doc-item-desc">{doc.description}</p>}
+                            </article>
+                          ))}
+
+                        {(diffFilter === 'all' || diffFilter === 'modified') &&
+                          comparison.modified.map(({ current, previous }, idx) => (
+                            <article
+                              key={`mod-${current._id || idx}`}
+                              className="doc-item-card diff-modified"
+                            >
+                              <div className="doc-item-header">
+                                <h4>
+                                  {current.name ||
+                                    current.data?.name ||
+                                    current.data?.title ||
+                                    'Sin título'}
+                                </h4>
+                                <span className="badge badge-running">Modificado</span>
+                              </div>
+                              {current.url && <p className="doc-item-url">{current.url}</p>}
+                              {previous.description !== current.description ? (
+                                <div className="diff-changes">
+                                  <p className="diff-old">
+                                    <strong>Antes:</strong> {previous.description || '—'}
+                                  </p>
+                                  <p className="diff-new">
+                                    <strong>Ahora:</strong> {current.description || '—'}
+                                  </p>
+                                </div>
+                              ) : (
+                                <p className="doc-item-desc">
+                                  Cambiaron campos adicionales en <code>data</code>.
+                                </p>
+                              )}
+                            </article>
+                          ))}
+
+                        {(diffFilter === 'all' || diffFilter === 'removed') &&
+                          comparison.removed.map((doc, idx) => (
+                            <article
+                              key={`rem-${doc._id || idx}`}
+                              className="doc-item-card diff-removed"
+                            >
+                              <div className="doc-item-header">
+                                <h4>{doc.name || doc.data?.name || doc.data?.title || 'Sin título'}</h4>
+                                <span className="badge badge-failed">Eliminado</span>
+                              </div>
+                              {doc.url && <p className="doc-item-url">{doc.url}</p>}
+                              {doc.description && <p className="doc-item-desc">{doc.description}</p>}
+                            </article>
+                          ))}
+                      </div>
+                    )}
+                  </>
+                )}
+              </div>
+            ) : documents.length === 0 ? (
               <p className="welcome-text" style={{ margin: 0 }}>
                 Esta captura no extrajo documentos.
               </p>
@@ -150,7 +398,8 @@ function CapturasPage() {
             ) : (
               <div className="docs-cards-list">
                 {documents.map((doc, index) => {
-                  const title = doc.name || doc.data?.name || doc.data?.title || `Documento #${index + 1}`;
+                  const title =
+                    doc.name || doc.data?.name || doc.data?.title || `Documento #${index + 1}`;
                   const url = doc.url || doc.data?.url;
                   const description = doc.description || doc.data?.description;
                   const extraEntries = Object.entries(doc.data || {}).filter(

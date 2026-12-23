@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import { AlertCircle, Code2, ExternalLink, LayoutGrid, Search, Zap } from 'lucide-react';
 import { getUserById } from '../../services/UsersService.js';
 import { searchDocuments } from '../../services/SearchService.js';
+
 import LinkButton from '../../components/LinkButton.jsx';
+import LoadingState from '../../components/LoadingState.jsx';
 
 const STANDARD_KEYS = new Set(['name', 'title', 'url', 'description']);
 
@@ -71,7 +73,14 @@ function PlaygroundPage({ userId }) {
     }
   };
 
-  if (loadingKey) return <h2>Cargando configuración del buscador...</h2>;
+  if (loadingKey) {
+    return (
+      <LoadingState
+        title="Cargando configuración del buscador..."
+        subtitle="Preparando tu API Key para el Playground."
+      />
+    );
+  }
 
   return (
     <section>

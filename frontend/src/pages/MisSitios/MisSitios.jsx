@@ -7,6 +7,7 @@ import SiteCard from '../../components/SiteCard';
 import Modal from '../../components/Modal.jsx';
 import ModificarSitioForm from './ModificarSitioForm.jsx';
 import Popup from '../../components/Popup.jsx';
+import LoadingState from '../../components/LoadingState.jsx';
 
 const ITEMS_PER_PAGE = 4;
 
@@ -112,7 +113,15 @@ function MisSitios({ userId }) {
     }
   };
 
-  if (isLoading) return <h2>Cargando tus sitios...</h2>;
+  if (isLoading) {
+    return (
+      <LoadingState
+        title="Cargando tus sitios..."
+        subtitle="Consultando los dominios configurados."
+      />
+    );
+  }
+
   if (sites.length === 0) return <h2>Todavía no tienes sitios registrados...</h2>;
 
   const totalPages = Math.max(1, Math.ceil(sites.length / ITEMS_PER_PAGE));

@@ -16,13 +16,14 @@ import MonitorearAccesoPage from './pages/Monitoreo/MonitorearAccesoPage.jsx';
 import { getCurrentUser, createUser } from './services/UsersService.js'
 import LandingPage from './components/LandingPage.jsx';
 import PlaygroundPage from './pages/Playground/PlaygroundPage.jsx';
+import LoadingState from './components/LoadingState.jsx';
 
 function App() {
   const [loggedUserId, setLoggedUserId] = useState('')
 
   // Para cuestiones relacionadas con la autenticación
   const {
-    isLoading, // Loading state, the SDK needs to reach Auth0 on load
+    isLoading,
     isAuthenticated,
     loginWithRedirect: login, // Starts the login flow
     user, // User profile
@@ -60,7 +61,15 @@ function App() {
     syncUser();
   }, [isAuthenticated, user]);
 
-  if (isLoading) return "Cargando...";
+    if (isLoading) {
+    return (
+      <LoadingState
+        fullScreen
+        title="Iniciando sesión..."
+        subtitle="Verificando tu autenticación con Auth0."
+      />
+    );
+  }
 
   return (
     <div className="app-container">

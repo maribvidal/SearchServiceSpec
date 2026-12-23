@@ -999,3 +999,118 @@ button:active:not(:disabled),
   width: 94vw;
   max-width: 1040px;
 }
+
+/* =========================================
+   Estado de carga (LoadingState)
+   ========================================= */
+@keyframes loadingSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 28px 24px;
+  margin: 16px 0;
+  text-align: left;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.loading-fullscreen {
+  min-height: 60vh;
+}
+
+.loading-spinner {
+  color: #3b82f6;
+  animation: loadingSpin 0.85s linear infinite;
+  flex-shrink: 0;
+}
+
+.loading-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.loading-text strong {
+  font-size: 1rem;
+}
+
+.loading-text span {
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   Comparador de capturas
+   ========================================= */
+.compare-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.compare-controls select {
+  flex: 1;
+  min-width: 240px;
+}
+
+.compare-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.compare-pill {
+  padding: 5px 12px;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  opacity: 0.75;
+}
+
+.compare-pill.active {
+  opacity: 1;
+  outline: 2px solid #3b82f6;
+}
+
+.compare-unchanged {
+  font-size: 0.85rem;
+  opacity: 0.7;
+  margin-left: auto;
+}
+
+.diff-added {
+  border-left: 4px solid #22c55e;
+}
+
+.diff-modified {
+  border-left: 4px solid #f59e0b;
+}
+
+.diff-removed {
+  border-left: 4px solid #ef4444;
+  opacity: 0.85;
+}
+
+.diff-changes p {
+  margin: 4px 0;
+  font-size: 0.9rem;
+}
+
+.diff-old {
+  opacity: 0.7;
+  text-decoration: line-through;
+}

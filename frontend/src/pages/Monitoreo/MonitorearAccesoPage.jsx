@@ -4,6 +4,8 @@ import { getSiteById } from '../../services/SitesService.js';
 import { getSnapshotsBySite } from '../../services/SnapshotsService.js';
 import { formatArgDate } from '../../utils/dateFormat.js';
 
+import LoadingState from '../../components/LoadingState.jsx';
+
 const ITEMS_PER_PAGE = 8;
 
 function MonitorearAccesoPage() {
@@ -33,7 +35,14 @@ function MonitorearAccesoPage() {
     loadData();
   }, [siteId]);
 
-  if (isLoading) return <h2>Cargando monitoreo...</h2>;
+  if (isLoading) {
+    return (
+      <LoadingState
+        title="Cargando monitoreo..."
+        subtitle="Consultando el estado del crawler y el historial de ejecuciones."
+      />
+    );
+  }
 
   const crawlStatus = site?.crawlStatus || 'idle';
   const totalPages = Math.max(1, Math.ceil(snapshots.length / ITEMS_PER_PAGE));
