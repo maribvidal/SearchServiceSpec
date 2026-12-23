@@ -93,10 +93,6 @@ function PlaygroundPage({ userId }) {
             <code>GET /search</code>.
           </p>
         </div>
-        <span className="badge badge-idle">
-          <Zap size={13} />
-          GET /search
-        </span>
       </div>
 
       {!apiKey && (

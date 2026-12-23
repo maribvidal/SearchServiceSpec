@@ -11,12 +11,14 @@ import { User } from '../users/schemas/user.schema';
 import { UpdateSiteDto } from './dto/update-site.dto';
 import { CreateSiteDto } from './dto/create-site.dto';
 import { GenerateScriptsDto } from './dto/generate-scripts.dto';
+import { SnapshotsService } from '../snapshots/snapshots.service';
 
 @Injectable()
 export class SitesService {
   constructor(
     @InjectModel(Site.name) private siteModel: Model<Site>,
     @InjectModel(User.name) private userModel: Model<User>,
+    private readonly snapshotsService: SnapshotsService,
   ) {}
 
   private async getCurrentUser(auth0Id: string): Promise<User> {
@@ -76,8 +78,9 @@ export class SitesService {
   }
 
   async remove(id: string, auth0Id: string) {
-    await this.verifyOwnership(id, auth0Id);
-    return this.siteModel.findByIdAndDelete(id).exec();
+    const site = await this.verifyOwnership(id, auth0Id);
+    await this.snapshotsService.deleteBySiteId(site._id);
+    return this.siteModel.findByIdAndDelete(site._id).exec();
   }
 
   async testExtractor(dto: TestExtractorDto) {

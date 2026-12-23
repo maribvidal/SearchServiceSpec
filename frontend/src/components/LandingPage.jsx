@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 
 const SEARCH_SERVICE_URL =
-  import.meta.env.VITE_SEARCH_SERVICE_URL || '[suspicious link removed]';
+  import.meta.env.VITE_SEARCH_SERVICE_URL || 'https://api.prueba.com';
 
 function LandingPage({ onLogin, onSignup }) {
   return (

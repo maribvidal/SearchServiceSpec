@@ -8,6 +8,8 @@ import { Snapshot } from '../schemas/snapshot.schema';
 import { CrawledDocument } from '../schemas/crawled-document.schema';
 import { runDocumentExtractor, runPageResolver } from './sandbox.helper';
 
+const MAX_PAGES_PER_CRAWL = 100;
+
 @Injectable()
 export class CrawlerService implements OnModuleInit {
   private readonly logger = new Logger(CrawlerService.name);
@@ -69,7 +71,7 @@ export class CrawlerService implements OnModuleInit {
     const docsToInsert: Record<string, any>[] = [];
 
     try {
-      while (queue.length > 0) {
+      while (queue.length > 0 && visited.size < MAX_PAGES_PER_CRAWL) {
         const current = queue.shift()!;
 
         if (visited.has(current.url)) continue;

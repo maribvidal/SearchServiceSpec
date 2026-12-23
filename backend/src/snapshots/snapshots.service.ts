@@ -1,6 +1,6 @@
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { isValidObjectId, Model } from 'mongoose';
+import mongoose, { isValidObjectId, Model } from 'mongoose';
 import { Snapshot } from './schemas/snapshot.schema';
 import { CrawledDocument } from './schemas/crawled-document.schema';
 import { Site } from '../sites/schemas/site.schema';
@@ -62,5 +62,12 @@ export class SnapshotsService {
     }
 
     return this.docModel.find({ snapshotId: snapshot._id }).exec();
+  }
+
+  async deleteBySiteId(siteId: string | mongoose.Types.ObjectId) {
+    await Promise.all([
+      this.docModel.deleteMany({ siteId }).exec(),
+      this.snapshotModel.deleteMany({ siteId }).exec(),
+    ]);
   }
 }

@@ -91,9 +91,10 @@ export async function runPageResolver(
   request: SandboxRequest,
   response: SandboxResponse,
 ): Promise<string[]> {
+  const isDefaultResolver = !code || code.trim() === '';
   let rawLinks: unknown[];
 
-  if (code && code.trim() !== '') {
+  if (!isDefaultResolver) {
     const result = await executeInSandbox(code, request, response);
     rawLinks = Array.isArray(result) ? result : [];
   } else {
@@ -104,21 +105,31 @@ export async function runPageResolver(
       .get();
   }
 
-  // Normalizamos links relativos (ej: "/productos") a URLs absolutas usando request.url
+  const baseHost = new URL(request.url).hostname;
   const resolvedUrls = new Set<string>();
 
   for (const link of rawLinks) {
     if (typeof link !== 'string') continue;
     const trimmed = link.trim();
-    if (!trimmed || trimmed.startsWith('#') || trimmed.startsWith('mailto:') || trimmed.startsWith('javascript:')) {
+    if (
+      !trimmed ||
+      trimmed.startsWith('#') ||
+      trimmed.startsWith('mailto:') ||
+      trimmed.startsWith('javascript:')
+    ) {
       continue;
     }
 
     try {
-      const absoluteUrl = new URL(trimmed, request.url).href;
-      if (absoluteUrl.startsWith('http://') || absoluteUrl.startsWith('https://')) {
-        resolvedUrls.add(absoluteUrl);
+      const parsed = new URL(trimmed, request.url);
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+        continue;
       }
+      // Si el usuario no escribió un pageResolver propio, no salimos del mismo dominio
+      if (isDefaultResolver && parsed.hostname !== baseHost) {
+        continue;
+      }
+      resolvedUrls.add(parsed.href);
     } catch {
       // Ignoramos URLs malformadas
     }

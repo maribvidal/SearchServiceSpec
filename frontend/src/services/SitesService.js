@@ -53,15 +53,23 @@ export const testExtractor = async ({ url, documentExtractor, pageResolver }) =>
   if (pageResolver && pageResolver.trim() !== '') {
     payload.pageResolver = pageResolver;
   }
-  const response = await testAPI.post('/sites/test-extractor', payload);
+  const response = await testAPI.post('/sites/test-extractor', payload, {
+    timeout: 25000,
+  });
   return response.data;
 };
 
 export const generateScripts = async ({ url, prompt, target = 'both' }) => {
-  const response = await testAPI.post('/sites/generate-scripts', {
-    url,
-    prompt,
-    target,
-  });
+  const response = await testAPI.post(
+    '/sites/generate-scripts',
+    {
+      url,
+      prompt,
+      target,
+    },
+    {
+      timeout: 45000,
+    },
+  );
   return response.data;
 };
