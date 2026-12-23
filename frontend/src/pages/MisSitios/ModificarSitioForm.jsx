@@ -51,7 +51,22 @@ function ModificarSitioForm({ handleSubmit, siteUpdateInfo, setSiteUpdateInfo, s
       />
 
       <div className="form-group">
-        <label>Document extractor (Script JS) (Ver <a href="https://cheerio.js.org/docs/basics/selecting/">documentación de Cheerio</a>):</label>
+        <label>
+          Document extractor (Script JS){' '}
+          <span style={{ color: 'var(--text-muted)', fontWeight: 400, fontSize: '0.9em' }}>
+            (Ver{' '}
+            <a
+              href="https://cheerio.js.org/docs/basics/selecting/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="label-link"
+            >
+              documentación de Cheerio
+            </a>
+            )
+          </span>
+          :
+        </label>
         <CodeEditor
           value={siteUpdateInfo.docextr}
           height="135px"
