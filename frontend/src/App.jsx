@@ -36,6 +36,8 @@ function App() {
 
   const location = useLocation();
 
+  const isDecember = new Date().getMonth() === 11;
+
   const signup = () => {
       login({ authorizationParams: { screen_hint: "signup" } });
     }
@@ -73,9 +75,30 @@ function App() {
 
   return (
     <div className="app-container">
-      <header className="app-header">
+ <header className="app-header">
         <h1 className="brand-title">
-          <Search size={22} color="#3b82f6" />
+          <span className="brand-logo-icon">
+            <Search size={22} color="#3b82f6" />
+            {isDecember && (
+              <svg
+                className="santa-hat"
+                viewBox="0 0 32 26"
+                width="20"
+                height="16"
+                aria-hidden="true"
+              >
+                {/* Cuerpo rojo del gorro */}
+                <path
+                  d="M5 17 C7 6, 17 2, 26 7 C22 10, 22 14, 23 17 Z"
+                  fill="#ef4444"
+                />
+                {/* Borde blanco */}
+                <rect x="3" y="16" width="21" height="5" rx="2.5" fill="#f8fafc" />
+                {/* Pompón */}
+                <circle cx="27" cy="7.5" r="3" fill="#f8fafc" />
+              </svg>
+            )}
+          </span>
           Search Service Spec
           <span className="brand-badge">Dev</span>
         </h1>
