@@ -67,6 +67,7 @@ export class CrawlerService implements OnModuleInit {
     });
 
     const visited = new Set<string>();
+    const seenDocs = new Set<string>();
     const queue: Array<{ url: string; depth: number }> = [{ url: site.url, depth: 1 }];
     const docsToInsert: Record<string, any>[] = [];
 
@@ -108,12 +109,19 @@ export class CrawlerService implements OnModuleInit {
           );
 
           for (const item of extractedItems) {
+            const docUrl = String(item.url || current.url);
+            const docName = String(item.name || item.title || '');
+            const docKey = `${docUrl}::${docName}`;
+
+            if (seenDocs.has(docKey)) continue;
+            seenDocs.add(docKey);
+
             docsToInsert.push({
               snapshotId: snapshot._id,
               siteId: site._id,
               userId: site.userId,
-              url: String(item.url || current.url),
-              name: String(item.name || item.title || ''),
+              url: docUrl,
+              name: docName,
               description: String(item.description || ''),
               data: item,
               searchableText: this.buildSearchableText(item),
