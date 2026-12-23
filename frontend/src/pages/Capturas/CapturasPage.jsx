@@ -21,6 +21,7 @@ function CapturasPage() {
   const [selectedSnapshotId, setSelectedSnapshotId] = useState(null);
   const [documents, setDocuments] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isDocsLoading, setIsDocsLoading] = useState(false);
   const [copied, setCopied] = useState(false);
   const [viewMode, setViewMode] = useState('cards'); // 'cards' | 'json' | 'compare'
 
@@ -41,6 +42,7 @@ function CapturasPage() {
         setSite(siteData);
         setSnapshots(snapshotsData);
         if (snapshotsData.length > 0) {
+          setIsDocsLoading(true);
           setSelectedSnapshotId(snapshotsData[0]._id);
         }
       } catch (error) {
@@ -56,11 +58,14 @@ function CapturasPage() {
     if (!selectedSnapshotId) return;
 
     const loadDocs = async () => {
+      setIsDocsLoading(true);
       try {
         const docs = await getDocumentsBySnapshot(selectedSnapshotId);
         setDocuments(docs);
       } catch (error) {
         console.error('Error cargando documentos:', error);
+      } finally {
+        setIsDocsLoading(false);
       }
     };
     loadDocs();
@@ -136,7 +141,7 @@ function CapturasPage() {
   }, [viewMode, documents, compareDocuments]);
 
   const extractedPayload = documents.map((doc) => doc.data);
-  const canCopy = viewMode === 'json' && documents.length > 0;
+  const canCopy = viewMode === 'json' && !isDocsLoading && documents.length > 0;
 
   const handleCopyAll = async () => {
     if (!canCopy) return;
@@ -198,7 +203,9 @@ function CapturasPage() {
           {/* Columna derecha: Información extraída */}
           <div className="card">
             <div className="section-header">
-              <h3 style={{ margin: 0 }}>Información extraída ({documents.length} documentos)</h3>
+              <h3 style={{ margin: 0 }}>
+                Información extraída{!isDocsLoading ? ` (${documents.length} documentos)` : ''}
+              </h3>
 
               <div className="capturas-toolbar">
                 <div className="view-toggle" role="group" aria-label="Modo de visualización">
@@ -251,7 +258,12 @@ function CapturasPage() {
               </div>
             </div>
 
-            {viewMode === 'compare' ? (
+            {isDocsLoading ? (
+              <LoadingState
+                title="Cargando documentos..."
+                subtitle="Obteniendo la información extraída de esta captura."
+              />
+            ) : viewMode === 'compare' ? (
               <div className="compare-container">
                 <div className="compare-controls">
                   <label htmlFor="compare-select">
