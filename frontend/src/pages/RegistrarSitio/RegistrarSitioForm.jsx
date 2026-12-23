@@ -127,7 +127,7 @@ function RegistrarSitioForm({ handleSubmit, siteCreateInfo, setSiteCreateInfo })
       <div>
         <button type="submit" className="btn-primary">
           <Save size={16} />
-          Guardar sitio
+          Crear sitio
         </button>
       </div>
     </form>

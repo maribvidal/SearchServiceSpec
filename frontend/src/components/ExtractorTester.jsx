@@ -47,7 +47,7 @@ function ExtractorTester({ url, documentExtractor, pageResolver }) {
           {isTesting ? 'Probando extractor...' : 'Probar extractor ahora'}
         </button>
         <span className="tester-hint">
-          Descarga la URL principal y ejecuta tus scripts sin guardar todavía.
+          Descargá la URL principal y ejecutá tus scripts sin crear el sitio todavía.
         </span>
       </div>
 

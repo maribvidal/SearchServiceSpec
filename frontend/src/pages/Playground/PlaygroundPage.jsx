@@ -85,7 +85,14 @@ function PlaygroundPage({ userId }) {
   return (
     <section>
       <div className="section-header">
-        <h2>Playground de Búsqueda</h2>
+        <div>
+          <h2 style={{ marginBottom: '4px' }}>Playground de Búsqueda</h2>
+          <p className="welcome-text" style={{ margin: 0 }}>
+            Probá en vivo las búsquedas por palabras clave sobre la última captura completada de
+            tus sitios registrados, usando tu API Key contra el endpoint{' '}
+            <code>GET /search</code>.
+          </p>
+        </div>
         <span className="badge badge-idle">
           <Zap size={13} />
           GET /search
