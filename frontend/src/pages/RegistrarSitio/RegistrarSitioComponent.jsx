@@ -4,57 +4,69 @@ import { useNavigate } from 'react-router-dom';
 import { validateJsFunction } from '../../utils/validators.js';
 
 import RegistrarSitioForm from './RegistrarSitioForm';
+import Popup from '../../components/Popup.jsx';
 
 function RegistrarSitioComponent() {
-    // Declarar un estado por cada input solicitado
-    const [siteCreateInfo, setSiteCreateInfo] = useState({
-        url: '',
-        name: '',
-        depthlevel: '',
-        captfreq: '',
-        docextr: '',
-        pageres: ''
-    });
+  const [siteCreateInfo, setSiteCreateInfo] = useState({
+    url: '',
+    name: '',
+    depthlevel: '',
+    captfreq: '',
+    docextr: '',
+    pageres: '',
+  });
+  const [errorMessage, setErrorMessage] = useState('');
 
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
-    // Esta función va a anular el submit del formulario
-    const handleSubmit = async (event) => {
-        event.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
 
-        try {
-            // Client-side validation
-            validateJsFunction(siteCreateInfo.docextr, 'documentExtractor');
-            if (siteCreateInfo.pageres.trim() !== '') {
-                validateJsFunction(siteCreateInfo.pageres, 'pageResolver');
-            }
-            
-            // Juntar todos los datos que se van a enviar en un solo objeto
-            const siteData = {
-                name: siteCreateInfo.name,
-                url: siteCreateInfo.url,
-                depthlevel: siteCreateInfo.depthlevel,
-                captfreq: siteCreateInfo.captfreq,
-                docextr: siteCreateInfo.docextr,
-            }
-            if (siteCreateInfo.pageres != '')
-                siteData.pageres = siteCreateInfo.pageres
+    try {
+      validateJsFunction(siteCreateInfo.docextr, 'documentExtractor');
+      if (siteCreateInfo.pageres.trim() !== '') {
+        validateJsFunction(siteCreateInfo.pageres, 'pageResolver');
+      }
 
-            console.log("Datos listos para enviar a Nest.js:", siteData);
+      const siteData = {
+        name: siteCreateInfo.name,
+        url: siteCreateInfo.url,
+        depthlevel: siteCreateInfo.depthlevel,
+        captfreq: siteCreateInfo.captfreq,
+        docextr: siteCreateInfo.docextr,
+      };
+      if (siteCreateInfo.pageres !== '') {
+        siteData.pageres = siteCreateInfo.pageres;
+      }
 
-            const data = await createSite(siteData)
-            console.log(' > Se pudo crear la página con éxito: ', data)
-            navigate('/');
-        } catch ({ name, message }) {
-            alert(` > Hubo un error de tipo ${name} al crear el sitio: \n${message}`)
-        }
+      await createSite(siteData);
+      navigate('/');
+    } catch (error) {
+      const detail =
+        error?.response?.data?.message ||
+        error?.message ||
+        'Ocurrió un error inesperado al crear el sitio.';
+      const msg = Array.isArray(detail) ? detail.join(' · ') : detail;
+      setErrorMessage(msg);
     }
+  };
 
-    return (
-        <div className="siteform">
-            <RegistrarSitioForm handleSubmit={handleSubmit} siteCreateInfo={siteCreateInfo} setSiteCreateInfo={setSiteCreateInfo} />
-        </div>
-    )
+  return (
+    <div className="siteform">
+      <RegistrarSitioForm
+        handleSubmit={handleSubmit}
+        siteCreateInfo={siteCreateInfo}
+        setSiteCreateInfo={setSiteCreateInfo}
+      />
+
+      <Popup
+        message={errorMessage}
+        type="error"
+        isVisible={errorMessage !== ''}
+        onClose={() => setErrorMessage('')}
+      />
+    </div>
+  );
 }
 
 export default RegistrarSitioComponent;

@@ -4,7 +4,6 @@ import { Check, Code2, Copy, ExternalLink, LayoutGrid } from 'lucide-react';
 import { getSiteById } from '../../services/SitesService.js';
 import { getDocumentsBySnapshot, getSnapshotsBySite } from '../../services/SnapshotsService.js';
 import { formatArgDate } from '../../utils/dateFormat.js';
-import LinkButton from '../../components/LinkButton.jsx';
 
 const STANDARD_KEYS = new Set(['name', 'title', 'url', 'description']);
 
@@ -68,7 +67,6 @@ function CapturasPage() {
     <section>
       <div className="section-header">
         <h2>{site?.name || 'Sitio'} — Capturas</h2>
-        <LinkButton location="/" buttonId="volver-sitios" buttonText="Volver a Mis sitios" />
       </div>
 
       {snapshots.length === 0 ? (

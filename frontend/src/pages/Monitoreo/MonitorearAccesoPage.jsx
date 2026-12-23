@@ -3,7 +3,6 @@ import { useParams } from 'react-router-dom';
 import { getSiteById } from '../../services/SitesService.js';
 import { getSnapshotsBySite } from '../../services/SnapshotsService.js';
 import { formatArgDate } from '../../utils/dateFormat.js';
-import LinkButton from '../../components/LinkButton.jsx';
 
 const ITEMS_PER_PAGE = 8;
 
@@ -47,7 +46,6 @@ function MonitorearAccesoPage() {
     <section>
       <div className="section-header">
         <h2>Monitorear acceso — {site?.name}</h2>
-        <LinkButton location="/" buttonId="volver-sitios" buttonText="Volver a Mis sitios" />
       </div>
 
       <div className="card" style={{ marginBottom: '24px' }}>

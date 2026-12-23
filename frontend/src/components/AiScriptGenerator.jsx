@@ -47,7 +47,7 @@ function AiScriptGenerator({ url, onGenerated }) {
       <div className="ai-box-header">
         <span className="ai-title">
           <Sparkles size={16} color="#a78bfa" />
-          Asistente IA para Extractores
+          Asistente IA para Generar Extractores
         </span>
         <select
           value={target}

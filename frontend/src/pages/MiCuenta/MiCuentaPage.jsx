@@ -116,7 +116,7 @@ function MiCuentaPage({ userId }) {
         <div style={{ marginTop: '22px' }}>
           <h4 style={{ margin: '0 0 8px' }}>Ejemplo de uso</h4>
           <pre className="code-viewer">
-            {`GET ${SEARCH_SERVICE_URL}/search?q=palabra1+palabra2\nAuthorization: ${userData.apiKey || '<TU_API_KEY>'}`}
+            {`GET ${SEARCH_SERVICE_URL}/search?q=palabra1+palabra2\nAuthorization: <TU_API_KEY>`}
           </pre>
         </div>
       </div>
