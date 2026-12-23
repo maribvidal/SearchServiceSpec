@@ -54,7 +54,7 @@ function ModificarSitioForm({ handleSubmit, siteUpdateInfo, setSiteUpdateInfo, s
         <label>Document extractor (Script JS):</label>
         <CodeEditor
           value={siteUpdateInfo.docextr}
-          height="190px"
+          height="170px"
           onChange={(val) =>
             setSiteUpdateInfo({ ...siteUpdateInfo, docextr: val })
           }
@@ -65,7 +65,7 @@ function ModificarSitioForm({ handleSubmit, siteUpdateInfo, setSiteUpdateInfo, s
         <label>Page resolver (Script JS — Opcional):</label>
         <CodeEditor
           value={siteUpdateInfo.pageres}
-          height="140px"
+          height="170px"
           onChange={(val) =>
             setSiteUpdateInfo({ ...siteUpdateInfo, pageres: val })
           }

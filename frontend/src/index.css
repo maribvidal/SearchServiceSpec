@@ -984,3 +984,18 @@ button:active:not(:disabled),
 .modal-content.closing {
   animation: modalPopOut 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
+.modal-overlay {
+  overflow: hidden;
+  padding: 16px;
+}
+
+.modal-content {
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.modal-content.modal-wide {
+  width: 94vw;
+  max-width: 1040px;
+}

@@ -159,7 +159,7 @@ function MisSitios({ userId }) {
       )}
 
       {/* Modal para editar un sitio */}
-      <Modal isOpen={!!editingSite} onClose={() => setEditingSite(null)}>
+      <Modal isOpen={!!editingSite} onClose={() => setEditingSite(null)} className="modal-wide">
         <h3>Modificar: {editingSite?.name}</h3>
         <ModificarSitioForm
           handleSubmit={handleUpdateSubmit}

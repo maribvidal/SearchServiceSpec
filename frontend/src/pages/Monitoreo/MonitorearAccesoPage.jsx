@@ -5,11 +5,14 @@ import { getSnapshotsBySite } from '../../services/SnapshotsService.js';
 import { formatArgDate } from '../../utils/dateFormat.js';
 import LinkButton from '../../components/LinkButton.jsx';
 
+const ITEMS_PER_PAGE = 8;
+
 function MonitorearAccesoPage() {
   const { siteId } = useParams();
   const [site, setSite] = useState(null);
   const [snapshots, setSnapshots] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
 
   useEffect(() => {
     const loadData = async () => {
@@ -21,6 +24,7 @@ function MonitorearAccesoPage() {
         ]);
         setSite(siteData);
         setSnapshots(snapshotsData);
+        setCurrentPage(1);
       } catch (error) {
         console.error('Error cargando monitoreo:', error);
       } finally {
@@ -33,6 +37,11 @@ function MonitorearAccesoPage() {
   if (isLoading) return <h2>Cargando monitoreo...</h2>;
 
   const crawlStatus = site?.crawlStatus || 'idle';
+  const totalPages = Math.max(1, Math.ceil(snapshots.length / ITEMS_PER_PAGE));
+  const paginatedSnapshots = snapshots.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE,
+  );
 
   return (
     <section>
@@ -66,34 +75,58 @@ function MonitorearAccesoPage() {
           <p style={{ margin: 0 }}>Sin ejecuciones registradas todavía.</p>
         </div>
       ) : (
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th>Inicio</th>
-              <th>Fin</th>
-              <th>Estado</th>
-              <th>Páginas visitadas</th>
-              <th>Detalle / Error</th>
-            </tr>
-          </thead>
-          <tbody>
-            {snapshots.map((snap) => (
-              <tr key={snap._id}>
-                <td>{formatArgDate(snap.startedAt)}</td>
-                <td>
-                  {snap.finishedAt
-                    ? formatArgDate(snap.finishedAt)
-                    : 'En curso'}
-                </td>
-                <td>
-                  <span className={`badge badge-${snap.status}`}>{snap.status}</span>
-                </td>
-                <td>{snap.pagesVisited}</td>
-                <td>{snap.errorMessage || 'OK'}</td>
+        <>
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Inicio</th>
+                <th>Fin</th>
+                <th>Estado</th>
+                <th>Páginas visitadas</th>
+                <th>Detalle / Error</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {paginatedSnapshots.map((snap) => (
+                <tr key={snap._id}>
+                  <td>{formatArgDate(snap.startedAt)}</td>
+                  <td>
+                    {snap.finishedAt
+                      ? formatArgDate(snap.finishedAt)
+                      : 'En curso'}
+                  </td>
+                  <td>
+                    <span className={`badge badge-${snap.status}`}>{snap.status}</span>
+                  </td>
+                  <td>{snap.pagesVisited}</td>
+                  <td>{snap.errorMessage || 'OK'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          {totalPages > 1 && (
+            <div className="pagination">
+              <button
+                type="button"
+                disabled={currentPage === 1}
+                onClick={() => setCurrentPage((p) => p - 1)}
+              >
+                Anterior
+              </button>
+              <span>
+                {currentPage} / {totalPages}
+              </span>
+              <button
+                type="button"
+                disabled={currentPage === totalPages}
+                onClick={() => setCurrentPage((p) => p + 1)}
+              >
+                Siguiente
+              </button>
+            </div>
+          )}
+        </>
       )}
     </section>
   );

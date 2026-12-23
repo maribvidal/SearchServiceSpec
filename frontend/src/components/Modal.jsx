@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom';
 
 const CLOSE_DURATION_MS = 200;
 
-function Modal({ isOpen, onClose, children }) {
+function Modal({ isOpen, onClose, children, className = '' }) {
   const [shouldRender, setShouldRender] = useState(isOpen);
   const [isClosing, setIsClosing] = useState(false);
 
@@ -30,7 +30,7 @@ function Modal({ isOpen, onClose, children }) {
       onClick={isClosing ? undefined : onClose}
     >
       <div
-        className={`modal-content ${isClosing ? 'closing' : ''}`}
+        className={`modal-content ${className} ${isClosing ? 'closing' : ''}`}
         onClick={(e) => e.stopPropagation()}
       >
         <button
