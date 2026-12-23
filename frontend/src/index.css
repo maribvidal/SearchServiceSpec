@@ -28,6 +28,7 @@
 
 html {
   scrollbar-gutter: stable;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -839,3 +840,118 @@ th {
   font-size: 0.8rem;
   color: #c4b5fd;
 }
+
+@keyframes pageFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Transición al cambiar de ruta */
+.page-transition {
+  animation: pageFadeSlide 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Botones, links e inputs suaves */
+button,
+.btn,
+a,
+input,
+select,
+textarea,
+.toggle-btn,
+.snapshot-btn {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease;
+}
+
+button:active:not(:disabled),
+.toggle-btn:active:not(:disabled),
+.snapshot-btn:active {
+  transform: scale(0.97);
+}
+
+/* Tarjetas de sitios y resultados */
+.card,
+.site-card,
+.doc-item-card {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.site-card:hover,
+.doc-item-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Apertura suave del Modal (Modificar sitio) */
+.modal-overlay {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal-content {
+  animation: modalPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Aparición suave de notificaciones Popup */
+.popup-toast {
+  animation: toastSlideIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Accesibilidad: respeta si el usuario desactivó animaciones en su sistema */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.docs-cards-list, .data-table { animation: fadeIn 0.25s ease-out; }

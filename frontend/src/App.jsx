@@ -1,7 +1,7 @@
 import './App.css'
 
 import { useEffect, useState } from 'react';
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import { useAuth0 } from "@auth0/auth0-react";
 import { setupAuthInterceptor } from './services/api.js';
 import { Search } from 'lucide-react';
@@ -32,6 +32,8 @@ function App() {
   useEffect(() => {
     setupAuthInterceptor(getAccessTokenSilently);
   }, [getAccessTokenSilently]);
+
+  const location = useLocation();
 
   const signup = () => {
       login({ authorizationParams: { screen_hint: "signup" } });
@@ -74,7 +76,7 @@ function App() {
         <>
           <Navbar />
           <p className="welcome-text">¡Bienvenido de nuevo, {user.name}!</p>
-          <main>
+          <main key={location.pathname} className="page-transition">
             <Routes>
               <Route path="/" element={<MisSitios userId={loggedUserId} />} />
               <Route path="/registrarsitio" element={<RegistrarSitioPage/>} />
@@ -88,14 +90,6 @@ function App() {
         </>
       ) : (
         <div className="card auth-hero">
-          <h2>Administración de Búsquedas</h2>
-          <p className="welcome-text">
-            Iniciá sesión o creá una cuenta para registrar sitios, revisar capturas y obtener tu API Key.
-          </p>
-          <div className="auth-hero-actions">
-            <button className="btn-primary" onClick={login}>Iniciar sesión</button>
-            <button onClick={signup}>Registrar cuenta</button>
-          </div>
           <LandingPage onLogin={login} onSignup={signup} />
         </div>
       )}
