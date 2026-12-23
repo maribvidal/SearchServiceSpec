@@ -1,7 +1,6 @@
 import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
 import { CrawlerService } from './crawler.service';
-import { PuppeteerService } from './puppeteer.service';
+import { MongooseModule } from '@nestjs/mongoose';
 import { Site, SiteSchema } from '../schemas/site.schema';
 import { Snapshot, SnapshotSchema } from '../schemas/snapshot.schema';
 import { CrawledDocument, CrawledDocumentSchema } from '../schemas/crawled-document.schema';
@@ -14,6 +13,6 @@ import { CrawledDocument, CrawledDocumentSchema } from '../schemas/crawled-docum
       { name: CrawledDocument.name, schema: CrawledDocumentSchema },
     ]),
   ],
-  providers: [CrawlerService, PuppeteerService],
+  providers: [CrawlerService]
 })
 export class CrawlerModule {}
