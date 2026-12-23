@@ -9,19 +9,17 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     fonts-liberation tini \
     && rm -rf /var/lib/apt/lists/*
 
-# Usuario no-root para ejecutar Chromium de forma segura
-RUN useradd -m -u 1000 pwuser
 WORKDIR /app
-RUN chown -R pwuser:pwuser /app
+RUN chown -R node:node /app
 
 COPY package.json package-lock.json ./
 RUN npm ci
 
-# Instalar Chromium como pwuser (si se hace como root, pwuser no lo encuentra)
-USER pwuser
+# Instalar Chromium como el usuario "node"
+USER node
 RUN npx puppeteer browsers install chrome
 
-COPY --chown=pwuser:pwuser . .
+COPY --chown=node:node . .
 RUN npm run build
 
 ENTRYPOINT ["/usr/bin/tini", "--"]
