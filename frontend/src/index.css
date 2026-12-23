@@ -1138,7 +1138,12 @@ button:disabled {
 }
 
 .modal-content.modal-wide h3 {
-  margin: 0 0 10px;
+  margin: 8px 0 12px;
+  padding-right: 40px;
+}
+
+.modal-content.modal-wide .modal-close {
+  margin-bottom: 6px;
 }
 
 .modal-content.modal-wide .form-stack {

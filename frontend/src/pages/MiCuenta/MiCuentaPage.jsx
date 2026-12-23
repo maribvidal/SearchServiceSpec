@@ -112,6 +112,13 @@ function MiCuentaPage({ userId }) {
           >
             Copiar
           </button>
+          <button
+            type="button"
+            className="btn-danger"
+            onClick={() => setConfirmRegenerate(true)}
+          >
+            Regenerar API Key
+          </button>
         </div>
 
         <button
