@@ -12,6 +12,7 @@ function MiCuentaPage({ userId }) {
   const [isLoading, setIsLoading] = useState(true);
   const [showKey, setShowKey] = useState(false);
   const [confirmRegenerate, setConfirmRegenerate] = useState(false);
+  const [isRegenerating, setIsRegenerating] = useState(false);
   const [feedback, setFeedback] = useState({ message: '', type: 'error' });
 
   useEffect(() => {
@@ -42,6 +43,8 @@ function MiCuentaPage({ userId }) {
   };
 
   const handleRegenerate = async () => {
+    if (isRegenerating) return;
+    setIsRegenerating(true);
     try {
       const { apiKey } = await regenerateApiKey(userId);
       setUserData((prev) => ({ ...prev, apiKey }));
@@ -53,6 +56,8 @@ function MiCuentaPage({ userId }) {
         message: 'Error al intentar regenerar la API Key.',
         type: 'error',
       });
+    } finally {
+      setIsRegenerating(false);
     }
   };
 
@@ -121,14 +126,6 @@ function MiCuentaPage({ userId }) {
           </button>
         </div>
 
-        <button
-          type="button"
-          className="btn-danger"
-          onClick={() => setConfirmRegenerate(true)}
-        >
-          Regenerar API Key
-        </button>
-
         <div style={{ marginTop: '22px' }}>
           <h4 style={{ margin: '0 0 8px' }}>Ejemplo de uso</h4>
           <pre className="code-viewer">
@@ -144,10 +141,10 @@ function MiCuentaPage({ userId }) {
           esté usando.
         </p>
         <div style={{ display: 'flex', gap: '10px', marginTop: '14px' }}>
-          <button type="button" className="btn-danger" onClick={handleRegenerate}>
+          <button type="button" className="btn-danger" onClick={handleRegenerate} disabled={isRegenerating}>
             Sí, regenerar
           </button>
-          <button type="button" onClick={() => setConfirmRegenerate(false)}>
+          <button type="button" onClick={() => setConfirmRegenerate(false)} disabled={isRegenerating}>
             Cancelar
           </button>
         </div>
