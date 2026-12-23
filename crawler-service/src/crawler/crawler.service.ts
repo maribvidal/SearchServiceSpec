@@ -2,11 +2,11 @@ import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { Model } from 'mongoose';
-import axios from 'axios';
 import { Site } from '../schemas/site.schema';
 import { Snapshot } from '../schemas/snapshot.schema';
 import { CrawledDocument } from '../schemas/crawled-document.schema';
 import { runDocumentExtractor, runPageResolver } from './sandbox.helper';
+import { PuppeteerService } from './puppeteer.service';
 
 const MAX_PAGES_PER_CRAWL = 100;
 
@@ -19,6 +19,7 @@ export class CrawlerService implements OnModuleInit {
     @InjectModel(Site.name) private siteModel: Model<Site>,
     @InjectModel(Snapshot.name) private snapshotModel: Model<Snapshot>,
     @InjectModel(CrawledDocument.name) private docModel: Model<CrawledDocument>,
+    private readonly puppeteerService: PuppeteerService,
   ) {}
 
   @Cron(CronExpression.EVERY_MINUTE)
@@ -78,24 +79,21 @@ export class CrawlerService implements OnModuleInit {
         visited.add(current.url);
 
         try {
-          const res = await axios.get<string>(current.url, {
-            timeout: 25000,
-            responseType: 'text',
-            headers: {
-              'User-Agent': 'SearchServiceSpecCrawler/1.0',
-            },
-          });
+          const res = await this.puppeteerService.fetchRenderedHtml(current.url);
 
           const contentType = String(res.headers['content-type'] || '');
-          if (!contentType.includes('text/html') && !contentType.includes('application/xhtml')) {
+          if (
+            contentType &&
+            !contentType.includes('text/html') &&
+            !contentType.includes('application/xhtml')
+          ) {
             continue;
           }
 
-          const html = typeof res.data === 'string' ? res.data : String(res.data);
           const request = { url: current.url };
           const response = {
-            body: html,
-            data: html,
+            body: res.html,
+            data: res.html,
             status: res.status,
             headers: res.headers,
           };
