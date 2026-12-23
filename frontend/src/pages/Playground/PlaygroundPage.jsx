@@ -79,7 +79,7 @@ function PlaygroundPage({ userId }) {
         <h2>Playground de Búsqueda</h2>
         <span className="badge badge-idle">
           <Zap size={13} />
-          GET localhost:3002/search
+          GET /search
         </span>
       </div>
 

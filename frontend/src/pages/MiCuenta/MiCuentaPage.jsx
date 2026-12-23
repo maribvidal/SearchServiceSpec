@@ -81,10 +81,16 @@ function MiCuentaPage({ userId }) {
 
         <div className="apikey-row">
           <input
-            type={showKey ? 'text' : 'password'}
+            type="text"
             readOnly
             className="apikey-input"
-            value={userData.apiKey || 'Sin API Key generada'}
+            value={
+              !userData.apiKey
+                ? 'Sin API Key generada'
+                : showKey
+                  ? userData.apiKey
+                  : '•'.repeat(userData.apiKey.length)
+            }
           />
           <button type="button" onClick={() => setShowKey((prev) => !prev)}>
             {showKey ? 'Ocultar' : 'Mostrar'}

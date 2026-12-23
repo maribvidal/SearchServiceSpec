@@ -955,3 +955,32 @@ button:active:not(:disabled),
 }
 
 .docs-cards-list, .data-table { animation: fadeIn 0.25s ease-out; }
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modalPopOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+.modal-overlay.closing {
+  animation: fadeOut 0.2s ease-in forwards;
+  pointer-events: none;
+}
+
+.modal-content.closing {
+  animation: modalPopOut 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
