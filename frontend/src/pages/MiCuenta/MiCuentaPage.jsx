@@ -121,14 +121,6 @@ function MiCuentaPage({ userId }) {
           </button>
         </div>
 
-        <button
-          type="button"
-          className="btn-danger"
-          onClick={() => setConfirmRegenerate(true)}
-        >
-          Regenerar API Key
-        </button>
-
         <div style={{ marginTop: '22px' }}>
           <h4 style={{ margin: '0 0 8px' }}>Ejemplo de uso</h4>
           <pre className="code-viewer">
